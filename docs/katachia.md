@@ -161,3 +161,7 @@ Applies a shared warning and deletion palette across Katachia. Confirmation pane
 ## 2026-12-03 beta.38
 
 Exports the displayed frame as a single or side-by-side PNG, or displays the Before/After pair as an alternating GIF or MP4. Removes multiple-angle capture settings and uses the visible frame when NDMF has not applied. Saves face values separately from the optional photo. Includes bulk save-slot cleanup and the preview layout update. Source 2e39f3d398ae03509c7fe7a05f122d8c21f65568. 12883338 bytes, SHA256 8b33dc1e79f403ab885524b8c0db6e1c43c356b98c858233068572fcc8f1555d. All 30 prior versions remain in the same catalog.
+
+## 2026-12-04 beta.39
+
+Centered split PNG capture and a simpler capture and saved-face history layout. Source 96096d4770589118d1bd53522df59b90249669f2. 12884395 bytes, SHA256 72eead5383eeed9da82aa0fae524f6e263a01f7c983916516e15e66af3fb2199. All 31 prior versions remain in the same catalog.
