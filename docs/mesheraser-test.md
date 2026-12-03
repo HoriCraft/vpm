@@ -2,14 +2,14 @@
 
 - Guide: https://horicraft.github.io/vpm/mesheraser-test/
 - VPM repository: https://horicraft.github.io/vpm/mesheraser-test/index.json
-- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.1`
-- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.1`
+- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.2`
+- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.2`
 
 ## Smooth Cut beta
 
 Update a copy of a project using MeshEraser 1.1.1. In the paint step, start a new erase region and select Smooth (trial) under Edge. Existing regions keep their per-triangle setting.
 
-The package retains the 1.1.1 component GUID, license implementation and 44 migration entries. In Unity 2022.3.22f1, the saved scene retained its 1,369 painted vertices and toggle references. Brush erase and restore, Undo/Redo and continuing an unfinished region after restarting the editor passed on a test mesh. The archive contains 194 files. SHA-256: `290560afa64f943b0004112c4c809e4e1c946f325bd5b859113ef8c6f95878f1`.
+The package retains the 1.1.1 component GUID, license implementation and 44 migration entries. In Unity 2022.3.22f1, the saved scene retained its 1,369 painted vertices and toggle references. Brush erase and restore, Undo/Redo and continuing an unfinished region after restarting the editor passed on a test mesh. The lasso previews the enclosed area. To place a box, draw its front face, scroll over its corner handle to set depth, and drag its center to move it. Enter applies the box and Esc cancels it. The archive contains 198 files. SHA-256: `1600b7be5c7d930e7e8ce1976d9c84d3e7f75280870c911db71b129e4a6eaae7`.
 
 ## Previous 1.1.0 public tests
 
