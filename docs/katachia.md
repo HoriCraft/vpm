@@ -153,3 +153,7 @@ Makes the saved-face deletion confirmation stand out and standardizes the Cancel
 ## 2026-12-03 beta.36
 
 Adds red Delete buttons and allows queued removal of saved faces from closed scenes in the same project. The list and quota update immediately, and the scene record is removed on its next save. Source bcc56ab675ced915f0cf8d196b1d684b0f4978b5. 12885081 bytes, SHA256 063848370f43999dd50aee0c88003fe4bbe0481b2878e4ded052d92d3cd65ea4. All 28 prior versions remain in the same catalog.
+
+## 2026-12-03 beta.37
+
+Applies a shared warning and deletion palette across Katachia. Confirmation panels distinguish undoable and irreversible actions before the user confirms. Source 98973241975ed5eccf578e53873f4b8e75a33c2c. 12884401 bytes, SHA256 6df040b5dea15ed90c49b8472b835b940e039c8825dcde2e9fcae117bbf62c63. All 29 prior versions remain in the same catalog.
