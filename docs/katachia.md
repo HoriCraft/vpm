@@ -165,3 +165,7 @@ Exports the displayed frame as a single or side-by-side PNG, or displays the Bef
 ## 2026-12-04 beta.39
 
 Centered split PNG capture and a simpler capture and saved-face history layout. Source 96096d4770589118d1bd53522df59b90249669f2. 12884395 bytes, SHA256 72eead5383eeed9da82aa0fae524f6e263a01f7c983916516e15e66af3fb2199. All 31 prior versions remain in the same catalog.
+
+## 2026-12-04 beta.40
+
+UI review applied across Katachia. Source 8a2b98e727f6e4edcc07e06b2c25c35a58e4c249. 12886655 bytes, SHA256 72a865eb51f2036578d9cb1bd23bbdaa2f25e01af66c015517a39fed9cfacfab. All 32 prior versions remain in the same catalog.
