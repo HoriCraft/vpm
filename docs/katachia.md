@@ -149,3 +149,7 @@ Adds all-scene save slot management in History and shared comparison controls fo
 ## 2026-12-03 beta.35
 
 Makes the saved-face deletion confirmation stand out and standardizes the Cancel button label. Source 03f8683ca582ca9ac184d5e14eabff7c9d28e532. 12882215 bytes, SHA256 c57dacaf737997980264b06030fea70e30e356aea95203bf76248ec266b0bf49. All 27 prior versions remain in the same catalog.
+
+## 2026-12-03 beta.36
+
+Adds red Delete buttons and allows queued removal of saved faces from closed scenes in the same project. The list and quota update immediately, and the scene record is removed on its next save. Source bcc56ab675ced915f0cf8d196b1d684b0f4978b5. 12885081 bytes, SHA256 063848370f43999dd50aee0c88003fe4bbe0481b2878e4ded052d92d3cd65ea4. All 28 prior versions remain in the same catalog.
