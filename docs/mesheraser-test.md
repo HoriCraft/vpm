@@ -2,8 +2,16 @@
 
 - Guide: https://horicraft.github.io/vpm/mesheraser-test/
 - VPM repository: https://horicraft.github.io/vpm/mesheraser-test/index.json
-- Package: `com.horicraft.mesh-eraser`, `1.1.0-beta.6`
-- GitHub prerelease: `mesheraser-v1.1.0-beta.6`
+- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.1`
+- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.1`
+
+## Smooth Cut beta
+
+Update a copy of a project using MeshEraser 1.1.1. In the paint step, start a new erase region and select Smooth (trial) under Edge. Existing regions keep their per-triangle setting.
+
+The package retains the 1.1.1 component GUID, license implementation and 44 migration entries. In Unity 2022.3.22f1, the saved scene retained its 1,369 painted vertices and toggle references. Brush erase and restore, Undo/Redo and continuing an unfinished region after restarting the editor passed on a test mesh. The archive contains 194 files. SHA-256: `290560afa64f943b0004112c4c809e4e1c946f325bd5b859113ef8c6f95878f1`.
+
+## Previous 1.1.0 public tests
 
 This is a separate opt-in test repository. It does not add MeshEraser to the stable HoriCraft listing or change the existing TexSlim/Katachia routes. Do not add HoriCraft/vpm to sources.json: its releases contain multiple products.
 
@@ -26,4 +34,4 @@ Beta.5's new generated path remains `Assets/HoriCraft/MeshEraser/Generated/`, wi
 3. Run `node scripts/verify-mesheraser-test.mjs --remote` before publishing the page/listing.
 4. Publish the reviewed change to main and verify Pages deployment, both new URLs, the actual download hash and preservation of existing listings.
 
-File, archive and web checks are not Unity acceptance. Actual VCC/ALCOM installation, Unity compilation/deserialization, legacy painted-data retention and rollback remain unverified in this public route. Automatic legacy migration is not included, and adding over an old Assets installation is not blocked by the package itself.
+For the previous 1.1.0 public tests, file, archive and web checks alone did not establish Unity acceptance. At the time, actual VCC/ALCOM installation, Unity compilation/deserialization, legacy painted-data retention and rollback remained unverified in that public route. Those builds did not include automatic legacy migration.
