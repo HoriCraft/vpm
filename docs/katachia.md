@@ -145,3 +145,7 @@ Adds the HoriCraft BOOTH link to the prefilled X post from capture results. Sour
 ## 2026-11-28 beta.34
 
 Adds all-scene save slot management in History and shared comparison controls for live comparison and photography. Source d6a3d22d805f7df8e556ef3ddb422c56dd70ca0b. 12881895 bytes, SHA256 804f73d69c9126526387b31df22f164e55b192e60bca4295794eba86ea59e650. All 26 prior versions remain in the same catalog.
+
+## 2026-12-03 beta.35
+
+Makes the saved-face deletion confirmation stand out and standardizes the Cancel button label. Source 03f8683ca582ca9ac184d5e14eabff7c9d28e532. 12882215 bytes, SHA256 c57dacaf737997980264b06030fea70e30e356aea95203bf76248ec266b0bf49. All 27 prior versions remain in the same catalog.
