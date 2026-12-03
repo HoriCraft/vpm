@@ -157,3 +157,7 @@ Adds red Delete buttons and allows queued removal of saved faces from closed sce
 ## 2026-12-03 beta.37
 
 Applies a shared warning and deletion palette across Katachia. Confirmation panels distinguish undoable and irreversible actions before the user confirms. Source 98973241975ed5eccf578e53873f4b8e75a33c2c. 12884401 bytes, SHA256 6df040b5dea15ed90c49b8472b835b940e039c8825dcde2e9fcae117bbf62c63. All 29 prior versions remain in the same catalog.
+
+## 2026-12-03 beta.38
+
+Exports the displayed frame as a single or side-by-side PNG, or displays the Before/After pair as an alternating GIF or MP4. Removes multiple-angle capture settings and uses the visible frame when NDMF has not applied. Saves face values separately from the optional photo. Includes bulk save-slot cleanup and the preview layout update. Source 2e39f3d398ae03509c7fe7a05f122d8c21f65568. 12883338 bytes, SHA256 8b33dc1e79f403ab885524b8c0db6e1c43c356b98c858233068572fcc8f1555d. All 30 prior versions remain in the same catalog.
