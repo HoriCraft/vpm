@@ -2,17 +2,17 @@
 
 - Guide: https://horicraft.github.io/vpm/mesheraser-test/
 - VPM repository: https://horicraft.github.io/vpm/mesheraser-test/index.json
-- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.4`
-- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.4`
+- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.5`
+- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.5`
 
-## Texture paint beta
+## Integrated texture paint beta
 
-Update a copy of your Unity project. Open MeshEraser, select the target mesh, and choose Texture paint in the Paint step. Select the material and open the painter. Erase or restore directly on the texture and watch the Scene view while dragging. You can import a PNG mask or preview the mesh cut.
+Open MeshEraser, select the mesh, and choose Texture paint in the Paint step. The material's texture appears in the same window. Paint or restore by dragging. Finish shows the mesh-cut result and its detail settings.
 
-The Unity 2022.3.22f1 editor checks covered mask painting and restore, Undo/Redo, PNG handling, loading a saved mask, and cut output. An SDK local build was generated. In-client outfit toggles and hands-on painting feel are awaiting user testing.
+Supported lilToon 2nd and 3rd layers appear in the texture guide. Replacing an imported image preserves hand-painted strokes and the current mask dimensions. Existing texture paint masks remain editable.
 
 The package preserves the 1.1.1 component GUID, license implementation, and 44 migration entries. Regions made with the lasso or box in older betas are outside the supported upgrade path.
-The archive contains 207 files. SHA-256: `53aca1933bcf2ab9023e3d75b721fb231b4e4fb5d7730d4aba1ba7b6566011f2`.
+The archive contains 211 files. SHA-256: `f077937454f5dab7b0ab8d6aa2fa9c5718b838b7e1f6539ddd7c7c2eff45a77d`.
 
 ## Previous 1.1.0 public tests
 
