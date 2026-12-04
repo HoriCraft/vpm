@@ -2,14 +2,17 @@
 
 - Guide: https://horicraft.github.io/vpm/mesheraser-test/
 - VPM repository: https://horicraft.github.io/vpm/mesheraser-test/index.json
-- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.3`
-- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.3`
+- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.4`
+- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.4`
 
-## Smooth Cut beta
+## Texture paint beta
 
-Update a copy of a project using MeshEraser 1.1.1. In the paint step, start a new erase region and select Smooth (trial) under Edge. Existing regions keep their per-triangle setting.
+Update a copy of your Unity project. Open MeshEraser, select the target mesh, and choose Texture paint in the Paint step. Select the material and open the painter. Erase or restore directly on the texture and watch the Scene view while dragging. You can import a PNG mask or preview the mesh cut.
 
-Brush, rectangle and circle are available in both edge modes. In a Unity 2022.3.22f1 test project, all three passed smooth erase and restore, Undo/Redo, and editing after a save and restart. The existing scene retained its 1,369 painted vertices and toggle references. Back up a project copy before updating. Regions made with the lasso or box in earlier betas are outside the supported upgrade path. The package keeps the 1.1.1 component GUID, license implementation and 44 migration entries. The archive contains 184 files. SHA-256: `a043b5ff556609aa8b65926093c1020fb98400f7cd7e1d2c0a2f5abb2735c9e4`.
+The Unity 2022.3.22f1 editor checks covered mask painting and restore, Undo/Redo, PNG handling, loading a saved mask, and cut output. An SDK local build was generated. In-client outfit toggles and hands-on painting feel are awaiting user testing.
+
+The package preserves the 1.1.1 component GUID, license implementation, and 44 migration entries. Regions made with the lasso or box in older betas are outside the supported upgrade path.
+The archive contains 207 files. SHA-256: `53aca1933bcf2ab9023e3d75b721fb231b4e4fb5d7730d4aba1ba7b6566011f2`.
 
 ## Previous 1.1.0 public tests
 
