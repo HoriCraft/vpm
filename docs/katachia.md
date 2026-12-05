@@ -181,3 +181,7 @@ Hold the NDMF preview during tab switches to prevent a brief hair position shift
 ## 2026-12-06 beta.43
 
 Pin face and expression save controls to the bottom of the right pane, including when the preview is hidden. Remove the vertical split so the left pane fits its controls and scrolls only on overflow. Source fc35ad0c4d9f43dc3f56093a19ca03f9c9cc433b. 12889481 bytes, SHA256 bce34acbef66db5ffcb93e358f7fd773edea0260f12320e375ab39ac9824fba3. All 35 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.44
+
+Let testers move the live preview into a separate window and dock it again. Keep the part filters on one row and scroll horizontally when they overflow. Source eef714814b86f7be2a7fff52528ba417a94b526b. 12892589 bytes, SHA256 58062a1d96a9d1159ae2aa2fe68068fc246bc3ac7c679f11168a3eb0a909b64f. All 36 prior versions remain in the same catalog.
