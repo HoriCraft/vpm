@@ -197,3 +197,7 @@ Add studio-style save and capture feedback, a comparison difference filter, PC-w
 ## 2026-12-06 beta.47
 
 Add a premium save-slot unlock pass purchase button beside the save-slot organizer, in History save-slot management, and in the top Settings card. The buttons hide when save slots are unlocked. Source 801a39572896fe6d16dbd42492049aae870c0e62. 12908605 bytes, SHA256 78afb35b9eaead1f27febf6bf32cd647712459ad2515e381357f8eab50f5ca57. All 39 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.48
+
+Move the preview restore buttons, combine saved faces and save-slot management, and let users apply older saves across scenes and projects. Organize capture and X sharing into three steps and simplify Japanese labels. Source 491199a7039a153036dd1ad5e4ffd2b0fc8a224e. 12915228 bytes, SHA256 398dc235f8eb287e5286fdb986d3ad2acc70ce62cb30e5f7b0e215c3f26f4cc2. All 40 prior versions remain in the same catalog.
