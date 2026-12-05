@@ -189,3 +189,7 @@ Let testers move the live preview into a separate window and dock it again. Keep
 ## 2026-12-06 beta.45
 
 Move the preview window button to its own row and improve detaching and docking. Enable the Hierarchy Ctrl+G shortcut by default while retaining explicit opt-outs. Source 69a40255b2934f244d2ebf7fe86f4dcfd147c880. 12893423 bytes, SHA256 6753b704425bbd1f73a92753d82e5d24652a57d4d4e738939cd3c1287233a348. All 37 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.46
+
+Add studio-style save and capture feedback, a comparison difference filter, PC-wide saved-face history with one-click apply, and a hide-preview button. Update Settings and BOOTH links, and fix overflow in the part filter row. Source 8051e5048e1bc3da4ba24bbcb1c800cf685e2320. 12907675 bytes, SHA256 889041854c4ab6ec2790acf51fb4b751cc2099e6dab8b4a5c6d5dab2a7cea300. All 38 prior versions remain in the same catalog.
