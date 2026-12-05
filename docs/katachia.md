@@ -1,4 +1,4 @@
-# Katachia beta listing
+# HoriCraft Katachia beta listing
 
 Katachia uses a separate beta listing so the existing TexSlim repository and its package discovery remain unchanged.
 
@@ -169,3 +169,7 @@ Centered split PNG capture and a simpler capture and saved-face history layout. 
 ## 2026-12-04 beta.40
 
 UI review applied across Katachia. Source 8a2b98e727f6e4edcc07e06b2c25c35a58e4c249. 12886655 bytes, SHA256 72a865eb51f2036578d9cb1bd23bbdaa2f25e01af66c015517a39fed9cfacfab. All 32 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.41
+
+Builds remove Katachia history components for Avatar Optimizer compatibility. The uninstall cleanup moved to Settings, History has a Close button, and a dedicated NDMF camera renders external hair and clothing in editing, comparison, expressions, and capture. ALCOM shows HoriCraft Katachia for both the listing and the new package version. Source 520d642c0db6f28d2b256c640821f68ebea9c121. 12888267 bytes, SHA256 b991542ab051589e576289be51a1820a041961669dcb591801b11bc6e5cdd7ae. All 33 prior versions remain in the same catalog.
