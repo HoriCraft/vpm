@@ -173,3 +173,7 @@ UI review applied across Katachia. Source 8a2b98e727f6e4edcc07e06b2c25c35a58e4c2
 ## 2026-12-06 beta.41
 
 Builds remove Katachia history components for Avatar Optimizer compatibility. The uninstall cleanup moved to Settings, History has a Close button, and a dedicated NDMF camera renders external hair and clothing in editing, comparison, expressions, and capture. ALCOM shows HoriCraft Katachia for both the listing and the new package version. Source 520d642c0db6f28d2b256c640821f68ebea9c121. 12888267 bytes, SHA256 b991542ab051589e576289be51a1820a041961669dcb591801b11bc6e5cdd7ae. All 33 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.42
+
+Hold the NDMF preview during tab switches to prevent a brief hair position shift. The Before menu opens the optional avatar Prefab field in comparison and capture. Source 5db260c82138443b210a3d3c8d33daa91e1707a3. 12890749 bytes, SHA256 32eabe3088ba05eec1e9a95077a0ae08594d7eb5bdf63fd3f18fa938a3bdc32a. All 34 prior versions remain in the same catalog.

@@ -1,8 +1,8 @@
 export const config={
-  "version": "0.2.0-beta.41",
+  "version": "0.2.0-beta.42",
   "guideUrl": "https://horicraft.github.io/vpm/katachia/",
   "repositoryUrl": "https://horicraft.github.io/vpm/katachia/index.json",
-  "downloadUrl": "https://github.com/HoriCraft/vpm/releases/download/katachia-v0.2.0-beta.41/com.horicraft.katachia-0.2.0-beta.41.zip",
-  "bytes": 12888267,
-  "sha256": "b991542ab051589e576289be51a1820a041961669dcb591801b11bc6e5cdd7ae"
+  "downloadUrl": "https://github.com/HoriCraft/vpm/releases/download/katachia-v0.2.0-beta.42/com.horicraft.katachia-0.2.0-beta.42.zip",
+  "bytes": 12890749,
+  "sha256": "32eabe3088ba05eec1e9a95077a0ae08594d7eb5bdf63fd3f18fa938a3bdc32a"
 };

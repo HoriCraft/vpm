@@ -465,6 +465,20 @@
           "url": "https://github.com/HoriCraft/vpm/releases/download/katachia-v0.2.0-beta.41/com.horicraft.katachia-0.2.0-beta.41.zip",
           "zipSHA256": "b991542ab051589e576289be51a1820a041961669dcb591801b11bc6e5cdd7ae",
           "repo": "https://horicraft.github.io/vpm/katachia/index.json"
+        },
+        "0.2.0-beta.42": {
+          "name": "com.horicraft.katachia",
+          "displayName": "HoriCraft Katachia",
+          "version": "0.2.0-beta.42",
+          "unity": "2022.3",
+          "description": "VRChat avatar face tuning: adjust BlendShapes with live preview, save named states on the avatar, and compare any two states with photos.",
+          "author": {
+            "name": "HoriCraft"
+          },
+          "vpmDependencies": {},
+          "url": "https://github.com/HoriCraft/vpm/releases/download/katachia-v0.2.0-beta.42/com.horicraft.katachia-0.2.0-beta.42.zip",
+          "zipSHA256": "32eabe3088ba05eec1e9a95077a0ae08594d7eb5bdf63fd3f18fa938a3bdc32a",
+          "repo": "https://horicraft.github.io/vpm/katachia/index.json"
         }
       }
     }
