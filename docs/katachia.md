@@ -193,3 +193,7 @@ Move the preview window button to its own row and improve detaching and docking.
 ## 2026-12-06 beta.46
 
 Add studio-style save and capture feedback, a comparison difference filter, PC-wide saved-face history with one-click apply, and a hide-preview button. Update Settings and BOOTH links, and fix overflow in the part filter row. Source 8051e5048e1bc3da4ba24bbcb1c800cf685e2320. 12907675 bytes, SHA256 889041854c4ab6ec2790acf51fb4b751cc2099e6dab8b4a5c6d5dab2a7cea300. All 38 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.47
+
+Add a premium save-slot unlock pass purchase button beside the save-slot organizer, in History save-slot management, and in the top Settings card. The buttons hide when save slots are unlocked. Source 801a39572896fe6d16dbd42492049aae870c0e62. 12908605 bytes, SHA256 78afb35b9eaead1f27febf6bf32cd647712459ad2515e381357f8eab50f5ca57. All 39 prior versions remain in the same catalog.
