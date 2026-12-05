@@ -185,3 +185,7 @@ Pin face and expression save controls to the bottom of the right pane, including
 ## 2026-12-06 beta.44
 
 Let testers move the live preview into a separate window and dock it again. Keep the part filters on one row and scroll horizontally when they overflow. Source eef714814b86f7be2a7fff52528ba417a94b526b. 12892589 bytes, SHA256 58062a1d96a9d1159ae2aa2fe68068fc246bc3ac7c679f11168a3eb0a909b64f. All 36 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.45
+
+Move the preview window button to its own row and improve detaching and docking. Enable the Hierarchy Ctrl+G shortcut by default while retaining explicit opt-outs. Source 69a40255b2934f244d2ebf7fe86f4dcfd147c880. 12893423 bytes, SHA256 6753b704425bbd1f73a92753d82e5d24652a57d4d4e738939cd3c1287233a348. All 37 prior versions remain in the same catalog.
