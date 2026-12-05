@@ -177,3 +177,7 @@ Builds remove Katachia history components for Avatar Optimizer compatibility. Th
 ## 2026-12-06 beta.42
 
 Hold the NDMF preview during tab switches to prevent a brief hair position shift. The Before menu opens the optional avatar Prefab field in comparison and capture. Source 5db260c82138443b210a3d3c8d33daa91e1707a3. 12890749 bytes, SHA256 32eabe3088ba05eec1e9a95077a0ae08594d7eb5bdf63fd3f18fa938a3bdc32a. All 34 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.43
+
+Pin face and expression save controls to the bottom of the right pane, including when the preview is hidden. Remove the vertical split so the left pane fits its controls and scrolls only on overflow. Source fc35ad0c4d9f43dc3f56093a19ca03f9c9cc433b. 12889481 bytes, SHA256 bce34acbef66db5ffcb93e358f7fd773edea0260f12320e375ab39ac9824fba3. All 35 prior versions remain in the same catalog.
