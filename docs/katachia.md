@@ -237,3 +237,7 @@ Refine the interface and support copying GIF and MP4 files for X posts on Window
 ## 2026-12-07 beta.57
 
 Organize saved face history and simplify Settings. 12925679 bytes, SHA256 8cf375ec97557bf5bb16cbba5d3f042945dda38bb64ed232a889d0f605fdb48a. All 49 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.58
+
+Fix Undo and Redo and simplify comparison source selection. 12925811 bytes, SHA256 a52ea3d73f05d4a6ec9970f12c0acff57a66ec27ccc18c92eabca7a1b17cbf32. All 50 prior versions remain in the same catalog.
