@@ -217,3 +217,7 @@ Refresh main tabs and capture steps, improve button contrast and action colors, 
 ## 2026-12-07 beta.52
 
 Restore Unity neutral grays, distinguish actions by color, and improve tab, filter, capture and X sharing controls. Source ab0928f7c8200eefd9270bb5472ce0df8b84c7b8. 12923148 bytes, SHA256 76f93178bf7a04e87b5674203bc3e504c1c4c8a39246389688591929d0bac011. All 44 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.53
+
+Unify save-slot expansion labels, guide users to the code field and update the production verification key. 12923578 bytes, SHA256 243917f3dc252a576269322b72680145aeaa7c630a65ee731548bd3acc31705e. All 45 prior versions remain in the same catalog.
