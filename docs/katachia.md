@@ -201,3 +201,7 @@ Add a premium save-slot unlock pass purchase button beside the save-slot organiz
 ## 2026-12-06 beta.48
 
 Move the preview restore buttons, combine saved faces and save-slot management, and let users apply older saves across scenes and projects. Organize capture and X sharing into three steps and simplify Japanese labels. Source 491199a7039a153036dd1ad5e4ffd2b0fc8a224e. 12915228 bytes, SHA256 398dc235f8eb287e5286fdb986d3ad2acc70ce62cb30e5f7b0e215c3f26f4cc2. All 40 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.49
+
+Unify the save, slot, purchase, and settings buttons. Save new faces using face meshes only and preserve older histories. Simplify auto-save labels and the Before menu. Default to a split comparison with an adjustable divider, add a dedicated background panel, and put capture and X sharing next to the preview. Source f5e4d2e0b0b5270e4bbc3a311d6aa4b297803bf0. 12919253 bytes, SHA256 677e4cd4e7a9bb25e8c7ed3fccd0820d1133f3925d6c235b5f162f38c6e56c30. All 41 prior versions remain in the same catalog.
