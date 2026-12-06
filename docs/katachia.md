@@ -221,3 +221,7 @@ Restore Unity neutral grays, distinguish actions by color, and improve tab, filt
 ## 2026-12-07 beta.53
 
 Unify save-slot expansion labels, guide users to the code field and update the production verification key. 12923578 bytes, SHA256 243917f3dc252a576269322b72680145aeaa7c630a65ee731548bd3acc31705e. All 45 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.54
+
+Restore window text after scene changes, unify expansion-code labels and show a confirmation when a code is applied. 12925930 bytes, SHA256 a1972668929c4e2d6aac9c3ac69b8a715c5aef912157036dc0eade98ef785d4a. All 46 prior versions remain in the same catalog.
