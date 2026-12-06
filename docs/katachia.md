@@ -245,3 +245,7 @@ Fix Undo and Redo and simplify comparison source selection. 12925811 bytes, SHA2
 ## 2026-12-07 beta.59
 
 Standardize corner radii for comparison and photo labels, badges, and chips. 12925913 bytes, SHA256 c67025c43e84287253eabebefaf0c54bf12e13f860ff28e44cb0877b40ce6ed0. All 51 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.60
+
+Improve Before / After layout, source selection, and preview continuity between editing and photography. 12927381 bytes, SHA256 632cd2ead96d614cb87884a80e2eab398dd849ec2a98b14218639c265245bd23. All 52 prior versions remain in the same catalog.
