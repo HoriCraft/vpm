@@ -233,3 +233,7 @@ Update the BOOTH product link in Settings and the prefilled X post. 12926082 byt
 ## 2026-12-07 beta.56
 
 Refine the interface and support copying GIF and MP4 files for X posts on Windows. 12927313 bytes, SHA256 a668d382e49682343c04766c8aefe58b1f4b56685fdd102428ae1fe28c0cf906. All 48 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.57
+
+Organize saved face history and simplify Settings. 12925679 bytes, SHA256 8cf375ec97557bf5bb16cbba5d3f042945dda38bb64ed232a889d0f605fdb48a. All 49 prior versions remain in the same catalog.
