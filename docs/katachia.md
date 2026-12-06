@@ -209,3 +209,7 @@ Unify the save, slot, purchase, and settings buttons. Save new faces using face 
 ## 2026-12-06 beta.50
 
 Refresh the design system with flat buttons and apply the OS font for Japanese. Add a shared thumbnail picker for Before/After and update the capture and X sharing controls. Apply faces from Saved Faces, organize save slots, and restore backups from Settings. Source 456ded9c750eb0eab6feb3c650c16da8f5d0443a. 12922198 bytes, SHA256 fe107a12a4da177052b6f1ccc3745ea16e3e50cedf7d96fc8ba734208d16c0f2. All 42 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.51
+
+Refresh main tabs and capture steps, improve button contrast and action colors, and remove the overlapping Before / After tooltip on the capture screen. Source 2790b1f4575f5515589e17e7ce2c3afdd1f136b2. 12922990 bytes, SHA256 02f9b8bef42fa90f2f39a903276d9f81696e8a512631055224b590817d752925. All 43 prior versions remain in the same catalog.
