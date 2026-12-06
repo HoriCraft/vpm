@@ -213,3 +213,7 @@ Refresh the design system with flat buttons and apply the OS font for Japanese. 
 ## 2026-12-06 beta.51
 
 Refresh main tabs and capture steps, improve button contrast and action colors, and remove the overlapping Before / After tooltip on the capture screen. Source 2790b1f4575f5515589e17e7ce2c3afdd1f136b2. 12922990 bytes, SHA256 02f9b8bef42fa90f2f39a903276d9f81696e8a512631055224b590817d752925. All 43 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.52
+
+Restore Unity neutral grays, distinguish actions by color, and improve tab, filter, capture and X sharing controls. Source ab0928f7c8200eefd9270bb5472ce0df8b84c7b8. 12923148 bytes, SHA256 76f93178bf7a04e87b5674203bc3e504c1c4c8a39246389688591929d0bac011. All 44 prior versions remain in the same catalog.
