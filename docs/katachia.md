@@ -241,3 +241,7 @@ Organize saved face history and simplify Settings. 12925679 bytes, SHA256 8cf375
 ## 2026-12-07 beta.58
 
 Fix Undo and Redo and simplify comparison source selection. 12925811 bytes, SHA256 a52ea3d73f05d4a6ec9970f12c0acff57a66ec27ccc18c92eabca7a1b17cbf32. All 50 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.59
+
+Standardize corner radii for comparison and photo labels, badges, and chips. 12925913 bytes, SHA256 c67025c43e84287253eabebefaf0c54bf12e13f860ff28e44cb0877b40ce6ed0. All 51 prior versions remain in the same catalog.
