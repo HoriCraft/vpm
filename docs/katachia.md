@@ -225,3 +225,7 @@ Unify save-slot expansion labels, guide users to the code field and update the p
 ## 2026-12-07 beta.54
 
 Restore window text after scene changes, unify expansion-code labels and show a confirmation when a code is applied. 12925930 bytes, SHA256 a1972668929c4e2d6aac9c3ac69b8a715c5aef912157036dc0eade98ef785d4a. All 46 prior versions remain in the same catalog.
+
+## 2026-12-07 beta.55
+
+Update the BOOTH product link in Settings and the prefilled X post. 12926082 bytes, SHA256 92b210c337480dd9a8c275d8513bcadea03330435dd04946cc30391f8ebd98fe. All 47 prior versions remain in the same catalog.
