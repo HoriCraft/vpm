@@ -205,3 +205,7 @@ Move the preview restore buttons, combine saved faces and save-slot management, 
 ## 2026-12-06 beta.49
 
 Unify the save, slot, purchase, and settings buttons. Save new faces using face meshes only and preserve older histories. Simplify auto-save labels and the Before menu. Default to a split comparison with an adjustable divider, add a dedicated background panel, and put capture and X sharing next to the preview. Source f5e4d2e0b0b5270e4bbc3a311d6aa4b297803bf0. 12919253 bytes, SHA256 677e4cd4e7a9bb25e8c7ed3fccd0820d1133f3925d6c235b5f162f38c6e56c30. All 41 prior versions remain in the same catalog.
+
+## 2026-12-06 beta.50
+
+Refresh the design system with flat buttons and apply the OS font for Japanese. Add a shared thumbnail picker for Before/After and update the capture and X sharing controls. Apply faces from Saved Faces, organize save slots, and restore backups from Settings. Source 456ded9c750eb0eab6feb3c650c16da8f5d0443a. 12922198 bytes, SHA256 fe107a12a4da177052b6f1ccc3745ea16e3e50cedf7d96fc8ba734208d16c0f2. All 42 prior versions remain in the same catalog.
