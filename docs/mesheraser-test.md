@@ -2,17 +2,16 @@
 
 - Guide: https://horicraft.github.io/vpm/mesheraser-test/
 - VPM repository: https://horicraft.github.io/vpm/mesheraser-test/index.json
-- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.5`
-- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.5`
+- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.6`
+- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.6`
 
-## Integrated texture paint beta
+## Smooth Cut, wireframe and interface beta
 
-Open MeshEraser, select the mesh, and choose Texture paint in the Paint step. The material's texture appears in the same window. Paint or restore by dragging. Finish shows the mesh-cut result and its detail settings.
+This build reduces wireframe update work and reorganizes the Paint and Finish steps. Use the brush, rectangle or circle in Paint and check the result in Finish. Select 1.2.0-smoothcut.5 for integrated texture painting.
 
-Supported lilToon 2nd and 3rd layers appear in the texture guide. Replacing an imported image preserves hand-painted strokes and the current mask dimensions. Existing texture paint masks remain editable.
+The core tests passed all 54 groups. Static compilation with Unity 2022.3.22f1 Roslyn passed all six assemblies in three configurations. ALCOM installation and Unity Editor behavior for this build remain unverified.
 
-The package preserves the 1.1.1 component GUID, license implementation, and 44 migration entries. Regions made with the lasso or box in older betas are outside the supported upgrade path.
-The archive contains 211 files. SHA-256: `f077937454f5dab7b0ab8d6aa2fa9c5718b838b7e1f6539ddd7c7c2eff45a77d`.
+The archive contains 186 files. SHA-256: `c14b4248ddf28b233f81050f0af46f97d5c48c94477af68fd8bf42c0abf368e4`.
 
 ## Previous 1.1.0 public tests
 
