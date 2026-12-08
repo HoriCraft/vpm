@@ -2,16 +2,16 @@
 
 - Guide: https://horicraft.github.io/vpm/mesheraser-test/
 - VPM repository: https://horicraft.github.io/vpm/mesheraser-test/index.json
-- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.6`
-- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.6`
+- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.7`
+- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.7`
 
-## Smooth Cut, wireframe and interface beta
+## Smooth Cut drag guide and interface beta
 
-This build reduces wireframe update work and reorganizes the Paint and Finish steps. Use the brush, rectangle or circle in Paint and check the result in Finish. Select 1.2.0-smoothcut.5 for integrated texture painting.
+This build updates the interface spacing, corners, borders, wireframe toggle, and reset color. The Smooth Cut brush previews removal in coral and restoration in cyan. Select 1.2.0-smoothcut.5 for integrated texture painting.
 
 The core tests passed all 54 groups. Static compilation with Unity 2022.3.22f1 Roslyn passed all six assemblies in three configurations. ALCOM installation and Unity Editor behavior for this build remain unverified.
 
-The archive contains 186 files. SHA-256: `c14b4248ddf28b233f81050f0af46f97d5c48c94477af68fd8bf42c0abf368e4`.
+The archive contains 188 files. SHA-256: `a4d9a87b953f8c08ddff7d631266aa92e02386cf905884c9a96c89084b24d2f7`.
 
 ## Previous 1.1.0 public tests
 
