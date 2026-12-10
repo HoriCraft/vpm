@@ -2,16 +2,16 @@
 
 - Guide: https://horicraft.github.io/vpm/mesheraser-test/
 - VPM repository: https://horicraft.github.io/vpm/mesheraser-test/index.json
-- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.9`
-- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.9`
+- Package: `com.horicraft.mesh-eraser`, `1.2.0-smoothcut.10`
+- GitHub prerelease: `mesheraser-v1.2.0-smoothcut.10`
 
-## Primary buttons and Finish cards
+## Cutting mode controls and Finish cards
 
-This build makes the primary buttons easier to see, restores the green Finish button color, and shows deletion and menu toggles as cards. Select 1.2.0-smoothcut.5 for integrated texture painting.
+This build updates the cutting mode labels and switch confirmation, flattens the regular buttons and top tabs, and adjusts the Finish cards for each cutting mode. Select 1.2.0-smoothcut.5 for integrated texture painting.
 
 The core tests passed all 71 groups. Static compilation with Unity 2022.3.22f1 Roslyn passed all six assemblies in three configurations. ALCOM installation and Unity Editor behavior for this build remain unverified.
 
-The archive contains 188 files. SHA-256: `048ff1fc781939e47ae004a0fcfad6e4edc3f9485105645a34cc43e005242088`.
+The archive contains 188 files. SHA-256: `8ef03802cae0a3d739fd210f0fde9f3d00a69ef29bcb091ac7fcb8caab6fbf0d`.
 
 ## Previous 1.1.0 public tests
 
