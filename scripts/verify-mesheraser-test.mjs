@@ -9,6 +9,10 @@ const repositoryUrl = 'https://horicraft.github.io/vpm/mesheraser-test/index.jso
 const downloadUrl = `https://github.com/HoriCraft/vpm/releases/download/mesheraser-v${version}/${packageName}-${version}.zip`;
 const sha256 = '636fa7d62d4127cefac3dea2b24383e91870e896a94ab86607676b0c99871ff9';
 const size = 832560;
+const rcVersion = '2.0.0-rc.1';
+const rcDownloadUrl = `https://github.com/HoriCraft/vpm/releases/download/mesheraser-v${rcVersion}/${packageName}-${rcVersion}.zip`;
+const rcSha256 = 'b5654327be3074329a333ff57d3ea4c287959615765efc542f7877eb5db80c4e';
+const rcSize = 773538;
 assert.deepEqual((await readdir(root)).sort(), ['index.html', 'index.json']);
 const page = await readFile(new URL('index.html', root), 'utf8');
 const json = await readFile(new URL('index.json', root), 'utf8');
@@ -18,7 +22,7 @@ assert.equal(listing.id, 'com.horicraft.mesh-eraser.vpm.test');
 assert.equal(listing.url, repositoryUrl);
 assert.equal(listing.name, 'HoriCraft MeshEraser Public Test');
 assert.deepEqual(Object.keys(listing.packages), [packageName]);
-assert.deepEqual(Object.keys(listing.packages[packageName].versions), ['1.1.0-beta.1', '1.1.0-beta.3', '1.1.0-beta.4', '1.1.0-beta.5', '1.1.0-beta.6', '1.2.0-smoothcut.1', '1.2.0-smoothcut.2', '1.2.0-smoothcut.3', '1.2.0-smoothcut.4', '1.2.0-smoothcut.5', '1.2.0-smoothcut.6', '1.2.0-smoothcut.7', '1.2.0-smoothcut.8', '1.2.0-smoothcut.9', '1.2.0-smoothcut.10', '1.2.0-smoothcut.12', '1.2.0-smoothcut.13', '1.2.0-smoothcut.14', '1.3.0-beta.1', version]);
+assert.deepEqual(Object.keys(listing.packages[packageName].versions), ['1.1.0-beta.1', '1.1.0-beta.3', '1.1.0-beta.4', '1.1.0-beta.5', '1.1.0-beta.6', '1.2.0-smoothcut.1', '1.2.0-smoothcut.2', '1.2.0-smoothcut.3', '1.2.0-smoothcut.4', '1.2.0-smoothcut.5', '1.2.0-smoothcut.6', '1.2.0-smoothcut.7', '1.2.0-smoothcut.8', '1.2.0-smoothcut.9', '1.2.0-smoothcut.10', '1.2.0-smoothcut.12', '1.2.0-smoothcut.13', '1.2.0-smoothcut.14', '1.3.0-beta.1', version, rcVersion]);
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.6'].zipSHA256, '0b579195bb1d443785a1bfc83f8c70dbe79cbb6ba81c9f5ff230fa7b4290ac5f');
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.1'].zipSHA256, '2807214e6cddccb3afcacc9fbf07515fd342d23d2552dfcedd7e012aca9fcd31');
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.3'].zipSHA256, '7943c15f4e82c3f255ff625e6471fb11d65f34a87582471ef6174ac753aff61c');
@@ -51,6 +55,17 @@ const stable = JSON.parse(await readFile(new URL('../mesheraser/index.json', roo
 assert.deepEqual(entry.legacyFiles, stable.packages[packageName].versions['1.1.1'].legacyFiles);
 assert.equal(Object.keys(entry.legacyFiles).length, 44);
 for (const key of ['legacyFolders', 'legacyPackages']) assert(!(key in entry), 'Unexpected migration scope');
+const rcEntry = listing.packages[packageName].versions[rcVersion];
+assert.equal(rcEntry.name, packageName);
+assert.equal(rcEntry.displayName, 'HoriCraft MeshEraser');
+assert.equal(rcEntry.version, rcVersion);
+assert.equal(rcEntry.unity, '2022.3');
+assert.deepEqual(rcEntry.vpmDependencies, entry.vpmDependencies);
+assert.equal(rcEntry.url, rcDownloadUrl);
+assert.equal(rcEntry.zipSHA256, rcSha256);
+assert.equal(rcEntry.repo, repositoryUrl);
+assert.deepEqual(rcEntry.legacyFiles, entry.legacyFiles);
+for (const key of ['legacyFolders', 'legacyPackages']) assert(!(key in rcEntry), 'Unexpected RC migration scope');
 assert(page.includes(`vcc://vpm/addRepo?url=${encodeURIComponent(repositoryUrl)}`));
 assert(page.includes('Show Pre-Release Packages'));
 assert(page.includes('1.2.0-smoothcut.14'));
@@ -59,9 +74,9 @@ const image = page.match(/src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
 assert(image, 'Original logo must be embedded');
 assert.equal(Buffer.from(image[1], 'base64').length, 42371);
 const args = process.argv.slice(2);
-assert(args.length === 0 || (args.length === 1 && args[0] === '--remote') || (args.length === 2 && args[0] === '--package'), 'Usage: node scripts/verify-mesheraser-test.mjs [--remote | --package ZIP]');
+assert(args.length === 0 || (args.length === 1 && args[0] === '--remote') || (args.length === 2 && ['--package', '--rc-package'].includes(args[0])), 'Usage: node scripts/verify-mesheraser-test.mjs [--remote | --package ZIP | --rc-package ZIP]');
 let bytes;
-if (args[0] === '--package') bytes = await readFile(args[1]);
+if (['--package', '--rc-package'].includes(args[0])) bytes = await readFile(args[1]);
 if (args[0] === '--remote') {
   const response = await fetch(downloadUrl, { signal: AbortSignal.timeout(60000) });
   assert(response.ok && response.body, `Release download: ${response.status}`);
@@ -74,7 +89,8 @@ if (args[0] === '--remote') {
   bytes = Buffer.concat(chunks);
 }
 if (bytes) {
-  assert.equal(bytes.length, size);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256);
+  const isRcPackage = args[0] === '--rc-package';
+  assert.equal(bytes.length, isRcPackage ? rcSize : size);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), isRcPackage ? rcSha256 : sha256);
 }
 console.log('PASS: MeshEraser test listing, isolated URLs, languages and public files' + (bytes ? ', package size/SHA256' : '; download not checked'));
