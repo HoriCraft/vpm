@@ -90,19 +90,18 @@ jobs:
             echo "::endgroup::"
           done
 
-          # MenuTool shares this repository with other products. Import only its verified listing.
-          jq -e --slurpfile menu site/menutool/packages.json '
-            if (.["com.horicraft.texslim"].versions | has("1.1.2") and has("1.1.1") and has("1.1.0") and has("1.0.0")) and ($menu[0] | keys == ["com.horicraft.menu-tool"])
-            then . + $menu[0] else error("Missing or unexpected package") end
-          ' work/packages.json > work/merged.json
-          cp -R site/menutool _site/menutool
+          # MenuTool is registered separately. Never merge it into the shared listing.
+          jq -e '
+            (has("com.horicraft.menu-tool") | not) and
+            (.["com.horicraft.texslim"].versions | has("1.1.2") and has("1.1.1") and has("1.1.0") and has("1.0.0"))
+          ' work/packages.json
 
           jq -n \
             --arg name   "$(jq -r .listing.name   sources.json)" \
             --arg id     "$(jq -r .listing.id     sources.json)" \
             --arg author "$(jq -r .listing.author sources.json)" \
             --arg url    "$LISTING_URL" \
-            --slurpfile packages work/merged.json \
+            --slurpfile packages work/packages.json \
             '{name: $name, id: $id, author: $author, url: $url, packages: $packages[0]}' \
             > _site/index.json
 
@@ -201,6 +200,19 @@ jobs:
           node scripts/verify-mesheraser-test.mjs
           mkdir -p _site/mesheraser-test
           cp -R site/mesheraser-test/. _site/mesheraser-test/
+
+      - name: MenuTool の専用 VPM と導入ページを追加する
+        run: |
+          set -euo pipefail
+          jq -e --slurpfile menu site/menutool/packages.json '
+            .id == "com.horicraft.vpm.menu-tool" and .name == "HoriCraft MenuTool" and
+            .url == "https://horicraft.github.io/vpm/menutool/index.json" and
+            (.packages | keys == ["com.horicraft.menu-tool"]) and
+            .packages == $menu[0] and
+            (.packages["com.horicraft.menu-tool"].versions | has("1.0.0") and has("1.0.1"))
+          ' site/menutool/index.json
+          mkdir -p _site/menutool
+          cp -R site/menutool/. _site/menutool/
 
       - name: MenuTool の先行テスト案内を追加する
         run: |
