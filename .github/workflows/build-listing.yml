@@ -90,12 +90,19 @@ jobs:
             echo "::endgroup::"
           done
 
+          # MenuTool shares this repository with other products. Import only its verified listing.
+          jq -e --slurpfile menu site/menutool/packages.json '
+            if (.["com.horicraft.texslim"].versions | has("1.1.2") and has("1.1.1") and has("1.1.0") and has("1.0.0")) and ($menu[0] | keys == ["com.horicraft.menu-tool"])
+            then . + $menu[0] else error("Missing or unexpected package") end
+          ' work/packages.json > work/merged.json
+          cp -R site/menutool _site/menutool
+
           jq -n \
             --arg name   "$(jq -r .listing.name   sources.json)" \
             --arg id     "$(jq -r .listing.id     sources.json)" \
             --arg author "$(jq -r .listing.author sources.json)" \
             --arg url    "$LISTING_URL" \
-            --slurpfile packages work/packages.json \
+            --slurpfile packages work/merged.json \
             '{name: $name, id: $id, author: $author, url: $url, packages: $packages[0]}' \
             > _site/index.json
 
@@ -169,6 +176,7 @@ jobs:
                  + "</div>"' _site/index.json >> _site/index.html
 
           cat >> _site/index.html <<'HTML'
+          <p><a href="./menutool/">HoriCraft MenuTool の導入手順</a></p>
           <footer>製作: HoriCraft</footer>
           </body></html>
           HTML
