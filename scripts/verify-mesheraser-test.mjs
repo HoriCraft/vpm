@@ -29,6 +29,10 @@ const rc5Version = '2.0.0-rc.5';
 const rc5DownloadUrl = 'https://github.com/HoriCraft/vpm/releases/download/mesheraser-v2.0.0-rc.5/com.horicraft.mesh-eraser-2.0.0-rc.5.zip';
 const rc5Sha256 = 'ed98917daf33dce6fa77bd5643f24b9cf912482e29293b13a94d208c46f3a9bd';
 const rc5Size = 791684;
+const rc6Version = '2.0.0-rc.6';
+const rc6DownloadUrl = 'https://github.com/HoriCraft/vpm/releases/download/mesheraser-v2.0.0-rc.6/com.horicraft.mesh-eraser-2.0.0-rc.6.zip';
+const rc6Sha256 = '2609209c5b8c08244967a02bf628b0e3db3ee76bec4f501407c98a481259a2b9';
+const rc6Size = 794068;
 assert.deepEqual((await readdir(root)).sort(), ['index.html', 'index.json']);
 const page = await readFile(new URL('index.html', root), 'utf8');
 const json = await readFile(new URL('index.json', root), 'utf8');
@@ -38,7 +42,7 @@ assert.equal(listing.id, 'com.horicraft.mesh-eraser.vpm.test');
 assert.equal(listing.url, repositoryUrl);
 assert.equal(listing.name, 'HoriCraft MeshEraser Public Test');
 assert.deepEqual(Object.keys(listing.packages), [packageName]);
-assert.deepEqual(Object.keys(listing.packages[packageName].versions), ['1.1.0-beta.1', '1.1.0-beta.3', '1.1.0-beta.4', '1.1.0-beta.5', '1.1.0-beta.6', '1.2.0-smoothcut.1', '1.2.0-smoothcut.2', '1.2.0-smoothcut.3', '1.2.0-smoothcut.4', '1.2.0-smoothcut.5', '1.2.0-smoothcut.6', '1.2.0-smoothcut.7', '1.2.0-smoothcut.8', '1.2.0-smoothcut.9', '1.2.0-smoothcut.10', '1.2.0-smoothcut.12', '1.2.0-smoothcut.13', '1.2.0-smoothcut.14', '1.3.0-beta.1', version, rcVersion, rc2Version, rc3Version, rc4Version, rc5Version]);
+assert.deepEqual(Object.keys(listing.packages[packageName].versions), ['1.1.0-beta.1', '1.1.0-beta.3', '1.1.0-beta.4', '1.1.0-beta.5', '1.1.0-beta.6', '1.2.0-smoothcut.1', '1.2.0-smoothcut.2', '1.2.0-smoothcut.3', '1.2.0-smoothcut.4', '1.2.0-smoothcut.5', '1.2.0-smoothcut.6', '1.2.0-smoothcut.7', '1.2.0-smoothcut.8', '1.2.0-smoothcut.9', '1.2.0-smoothcut.10', '1.2.0-smoothcut.12', '1.2.0-smoothcut.13', '1.2.0-smoothcut.14', '1.3.0-beta.1', version, rcVersion, rc2Version, rc3Version, rc4Version, rc5Version, rc6Version]);
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.6'].zipSHA256, '0b579195bb1d443785a1bfc83f8c70dbe79cbb6ba81c9f5ff230fa7b4290ac5f');
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.1'].zipSHA256, '2807214e6cddccb3afcacc9fbf07515fd342d23d2552dfcedd7e012aca9fcd31');
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.3'].zipSHA256, '7943c15f4e82c3f255ff625e6471fb11d65f34a87582471ef6174ac753aff61c');
@@ -110,6 +114,13 @@ assert.deepEqual(rc5Entry, {
   url: rc5DownloadUrl,
   zipSHA256: rc5Sha256,
 });
+const rc6Entry = listing.packages[packageName].versions[rc6Version];
+assert.deepEqual(rc6Entry, {
+  ...rc5Entry,
+  version: rc6Version,
+  url: rc6DownloadUrl,
+  zipSHA256: rc6Sha256,
+});
 assert(page.includes(`vcc://vpm/addRepo?url=${encodeURIComponent(repositoryUrl)}`));
 assert(page.includes('Show Pre-Release Packages'));
 assert(page.includes('1.2.0-smoothcut.14'));
@@ -118,9 +129,9 @@ const image = page.match(/src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
 assert(image, 'Original logo must be embedded');
 assert.equal(Buffer.from(image[1], 'base64').length, 42371);
 const args = process.argv.slice(2);
-assert(args.length === 0 || (args.length === 1 && args[0] === '--remote') || (args.length === 2 && ['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package'].includes(args[0])), 'Usage: node scripts/verify-mesheraser-test.mjs [--remote | --package ZIP | --rc-package ZIP | --rc2-package ZIP | --rc3-package ZIP | --rc4-package ZIP | --rc5-package ZIP]');
+assert(args.length === 0 || (args.length === 1 && args[0] === '--remote') || (args.length === 2 && ['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package', '--rc6-package'].includes(args[0])), 'Usage: node scripts/verify-mesheraser-test.mjs [--remote | --package ZIP | --rc-package ZIP | --rc2-package ZIP | --rc3-package ZIP | --rc4-package ZIP | --rc5-package ZIP | --rc6-package ZIP]');
 let bytes;
-if (['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package'].includes(args[0])) bytes = await readFile(args[1]);
+if (['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package', '--rc6-package'].includes(args[0])) bytes = await readFile(args[1]);
 if (args[0] === '--remote') {
   const response = await fetch(downloadUrl, { signal: AbortSignal.timeout(60000) });
   assert(response.ok && response.body, `Release download: ${response.status}`);
@@ -139,6 +150,7 @@ if (bytes) {
     '--rc3-package': [rc3Size, rc3Sha256],
     '--rc4-package': [rc4Size, rc4Sha256],
     '--rc5-package': [rc5Size, rc5Sha256],
+    '--rc6-package': [rc6Size, rc6Sha256],
   };
   const [expectedSize, expectedSha256] = packageChecks[args[0]] ?? [size, sha256];
   assert.equal(bytes.length, expectedSize);
