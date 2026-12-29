@@ -77,6 +77,24 @@
           },
           "url": "https://github.com/HoriCraft/vpm/releases/download/menutool-v1.1.1/com.horicraft.menu-tool-1.1.1.zip",
           "zipSHA256": "07c31117644d8752089494bfe08e8afa59c2de0ce27f2b78fe1498e472d53575"
+        },
+        "1.1.2": {
+          "name": "com.horicraft.menu-tool",
+          "version": "1.1.2",
+          "displayName": "HoriCraft MenuTool",
+          "description": "Non-destructive VRChat avatar menu organization and Modular Avatar menu control creation.",
+          "unity": "2022.3",
+          "license": "LicenseRef-HoriCraft-MenuTool",
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.10.4 <4.0.0",
+            "nadena.dev.ndmf": ">=1.14.6 <2.0.0",
+            "nadena.dev.modular-avatar": ">=1.18.3 <2.0.0"
+          },
+          "author": {
+            "name": "HoriCraft"
+          },
+          "url": "https://github.com/HoriCraft/vpm/releases/download/menutool-v1.1.2/com.horicraft.menu-tool-1.1.2.zip",
+          "zipSHA256": "c9a925888bbb082c66dfb084b141fc348307676a6636ad845916f0552660cf87"
         }
       }
     }
