@@ -57,6 +57,10 @@ const rc12Version = '2.0.0-rc.12';
 const rc12DownloadUrl = 'https://github.com/HoriCraft/vpm/releases/download/mesheraser-v2.0.0-rc.12/com.horicraft.mesh-eraser-2.0.0-rc.12.zip';
 const rc12Sha256 = 'ab85e6038191469d6ebb8195304007bb74ed010e73ee5c5b5f10a52e0c1c91bd';
 const rc12Size = 811722;
+const rc13Version = '2.0.0-rc.13';
+const rc13DownloadUrl = 'https://github.com/HoriCraft/vpm/releases/download/mesheraser-v2.0.0-rc.13/com.horicraft.mesh-eraser-2.0.0-rc.13.zip';
+const rc13Sha256 = 'a333790ea2eaa8ae6e5f64b02af0a3c0062217bfb9db784e1643bffb72b207b9';
+const rc13Size = 817816;
 assert.deepEqual((await readdir(root)).sort(), ['index.html', 'index.json']);
 const page = await readFile(new URL('index.html', root), 'utf8');
 const json = await readFile(new URL('index.json', root), 'utf8');
@@ -66,7 +70,7 @@ assert.equal(listing.id, 'com.horicraft.mesh-eraser.vpm.test');
 assert.equal(listing.url, repositoryUrl);
 assert.equal(listing.name, 'HoriCraft MeshEraser Public Test');
 assert.deepEqual(Object.keys(listing.packages), [packageName]);
-assert.deepEqual(Object.keys(listing.packages[packageName].versions), ['1.1.0-beta.1', '1.1.0-beta.3', '1.1.0-beta.4', '1.1.0-beta.5', '1.1.0-beta.6', '1.2.0-smoothcut.1', '1.2.0-smoothcut.2', '1.2.0-smoothcut.3', '1.2.0-smoothcut.4', '1.2.0-smoothcut.5', '1.2.0-smoothcut.6', '1.2.0-smoothcut.7', '1.2.0-smoothcut.8', '1.2.0-smoothcut.9', '1.2.0-smoothcut.10', '1.2.0-smoothcut.12', '1.2.0-smoothcut.13', '1.2.0-smoothcut.14', '1.3.0-beta.1', version, rcVersion, rc2Version, rc3Version, rc4Version, rc5Version, rc6Version, rc7Version, rc8Version, rc9Version, rc10Version, rc11Version, rc12Version]);
+assert.deepEqual(Object.keys(listing.packages[packageName].versions), ['1.1.0-beta.1', '1.1.0-beta.3', '1.1.0-beta.4', '1.1.0-beta.5', '1.1.0-beta.6', '1.2.0-smoothcut.1', '1.2.0-smoothcut.2', '1.2.0-smoothcut.3', '1.2.0-smoothcut.4', '1.2.0-smoothcut.5', '1.2.0-smoothcut.6', '1.2.0-smoothcut.7', '1.2.0-smoothcut.8', '1.2.0-smoothcut.9', '1.2.0-smoothcut.10', '1.2.0-smoothcut.12', '1.2.0-smoothcut.13', '1.2.0-smoothcut.14', '1.3.0-beta.1', version, rcVersion, rc2Version, rc3Version, rc4Version, rc5Version, rc6Version, rc7Version, rc8Version, rc9Version, rc10Version, rc11Version, rc12Version, rc13Version]);
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.6'].zipSHA256, '0b579195bb1d443785a1bfc83f8c70dbe79cbb6ba81c9f5ff230fa7b4290ac5f');
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.1'].zipSHA256, '2807214e6cddccb3afcacc9fbf07515fd342d23d2552dfcedd7e012aca9fcd31');
 assert.equal(listing.packages[packageName].versions['1.1.0-beta.3'].zipSHA256, '7943c15f4e82c3f255ff625e6471fb11d65f34a87582471ef6174ac753aff61c');
@@ -187,6 +191,13 @@ assert.deepEqual(rc12Entry, {
   url: rc12DownloadUrl,
   zipSHA256: rc12Sha256,
 });
+const rc13Entry = listing.packages[packageName].versions[rc13Version];
+assert.deepEqual(rc13Entry, {
+  ...rc6Entry,
+  version: rc13Version,
+  url: rc13DownloadUrl,
+  zipSHA256: rc13Sha256,
+});
 assert(page.includes(`vcc://vpm/addRepo?url=${encodeURIComponent(repositoryUrl)}`));
 assert(page.includes('Show Pre-Release Packages'));
 assert(!/smoothcut/i.test(page));
@@ -194,7 +205,7 @@ assert(page.includes('<meta name="robots" content="noindex">'));
 const sections = page.match(/<section .*?<\/section>/gs);
 assert.equal(sections.length, 4);
 for (const section of sections) {
-  assert(section.includes(rc12Version) && section.includes('lilToon') && section.includes('Ctrl+S'));
+  assert(section.includes(rc13Version) && section.includes('lilToon') && section.includes('Ctrl+S'));
   assert.equal(section.match(/<li>/g).length, 3);
 }
 for (const language of ['ja', 'en', 'ko', 'zh-CN']) assert(page.includes(`data-language="${language}"`));
@@ -202,9 +213,9 @@ const image = page.match(/src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
 assert(image, 'Original logo must be embedded');
 assert.equal(Buffer.from(image[1], 'base64').length, 42371);
 const args = process.argv.slice(2);
-assert(args.length === 0 || (args.length === 1 && args[0] === '--remote') || (args.length === 2 && ['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package', '--rc6-package', '--rc7-package', '--rc8-package', '--rc9-package', '--rc10-package', '--rc11-package', '--rc12-package'].includes(args[0])), 'Usage: node scripts/verify-mesheraser-test.mjs [--remote | --package ZIP | --rc-package ZIP | --rc2-package ZIP | --rc3-package ZIP | --rc4-package ZIP | --rc5-package ZIP | --rc6-package ZIP | --rc7-package ZIP | --rc8-package ZIP | --rc9-package ZIP | --rc10-package ZIP | --rc11-package ZIP | --rc12-package ZIP]');
+assert(args.length === 0 || (args.length === 1 && args[0] === '--remote') || (args.length === 2 && ['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package', '--rc6-package', '--rc7-package', '--rc8-package', '--rc9-package', '--rc10-package', '--rc11-package', '--rc12-package', '--rc13-package'].includes(args[0])), 'Usage: node scripts/verify-mesheraser-test.mjs [--remote | --package ZIP | --rc-package ZIP | --rc2-package ZIP | --rc3-package ZIP | --rc4-package ZIP | --rc5-package ZIP | --rc6-package ZIP | --rc7-package ZIP | --rc8-package ZIP | --rc9-package ZIP | --rc10-package ZIP | --rc11-package ZIP | --rc12-package ZIP | --rc13-package ZIP]');
 let bytes;
-if (['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package', '--rc6-package', '--rc7-package', '--rc8-package', '--rc9-package', '--rc10-package', '--rc11-package', '--rc12-package'].includes(args[0])) bytes = await readFile(args[1]);
+if (['--package', '--rc-package', '--rc2-package', '--rc3-package', '--rc4-package', '--rc5-package', '--rc6-package', '--rc7-package', '--rc8-package', '--rc9-package', '--rc10-package', '--rc11-package', '--rc12-package', '--rc13-package'].includes(args[0])) bytes = await readFile(args[1]);
 if (args[0] === '--remote') {
   const response = await fetch(downloadUrl, { signal: AbortSignal.timeout(60000) });
   assert(response.ok && response.body, `Release download: ${response.status}`);
@@ -230,6 +241,7 @@ if (bytes) {
     '--rc10-package': [rc10Size, rc10Sha256],
     '--rc11-package': [rc11Size, rc11Sha256],
     '--rc12-package': [rc12Size, rc12Sha256],
+    '--rc13-package': [rc13Size, rc13Sha256],
   };
   const [expectedSize, expectedSha256] = packageChecks[args[0]] ?? [size, sha256];
   assert.equal(bytes.length, expectedSize);
