@@ -6,24 +6,24 @@
 <title>HoriCraft EyeLight Focus（オープンβ）｜VPM 導入ページ</title>
 <style>
 * { box-sizing: border-box }
-:root { color-scheme: light; --paper: #fafafa; --ink: #171717; --sub: #505050; --line: #ccc; --wash: #ededed }
+:root { color-scheme: light; --paper: #ffffff; --ink: #1f2328; --sub: #57606a; --line: #d0d7de; --wash: #f6f8fa; --blue: #0969da; --on-blue: #fff; --ok: #1f883d }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-mode="light"]) { color-scheme: dark; --paper: #191919; --ink: #fafafa; --sub: #ccc; --line: #535353; --wash: #292929 }
+  :root:not([data-mode="light"]) { color-scheme: dark; --paper: #0d1117; --ink: #e6edf3; --sub: #b1bac4; --line: #30363d; --wash: #161b22; --blue: #58a6ff; --on-blue: #0d1117; --ok: #238636 }
 }
-:root[data-mode="dark"] { color-scheme: dark; --paper: #191919; --ink: #fafafa; --sub: #ccc; --line: #535353; --wash: #292929 }
+:root[data-mode="dark"] { color-scheme: dark; --paper: #0d1117; --ink: #e6edf3; --sub: #b1bac4; --line: #30363d; --wash: #161b22; --blue: #58a6ff; --on-blue: #0d1117; --ok: #238636 }
 body { margin: 0 auto; max-width: 49rem; padding: 0 clamp(1rem,5vw,2.5rem) 3rem; background: var(--paper); color: var(--ink);
   font: 1rem/1.75 system-ui,"Yu Gothic UI",sans-serif; overflow-wrap: anywhere; line-break: strict }
 header,.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem }
-header { justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--line) }
+header { justify-content: space-between; background: var(--wash); padding: .8rem clamp(1rem,5vw,2.5rem); margin-inline: clamp(-2.5rem,-5vw,-1rem); border-bottom: 1px solid var(--line) }
 .brand,.primary { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700 }
 svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 button,select,.primary { min-height: 44px; padding: .6rem 1rem; border-radius: .5rem; border: 1px solid var(--sub);
   font: inherit; font-weight: 600; line-height: 1.5; color: inherit; background: transparent; cursor: pointer }
 select { padding: .4rem; font-size: .9rem; background: var(--paper) }
-.primary { justify-content: center; background: var(--ink); color: var(--paper); border-color: var(--ink); text-decoration: none }
-.primary:hover { background: var(--sub) }
+.primary { justify-content: center; background: var(--blue); color: var(--on-blue); border-color: var(--blue); text-decoration: none }
+.primary:hover { text-decoration: underline }
 button:hover,select:hover { background: var(--wash) }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
 h1 { margin: 1.8rem 0 .35rem; font-size: clamp(1.8rem,6vw,2.7rem); letter-spacing: -.035em; line-height: 1.2 }
 h2 { margin: 0 0 .6rem; font-size: 1.2rem; line-height: 1.5 }
 p { margin: .35rem 0 }
@@ -31,7 +31,11 @@ p { margin: .35rem 0 }
 .actions { margin: 1.4rem 0 .65rem }
 .url { display: block; font: .9rem/1.6 ui-monospace,monospace; user-select: all; color: var(--sub) }
 #status:not(:empty) { margin-top: .5rem; font-weight: 600 }
-section,footer { margin-top: 1.6rem; padding-top: 1.35rem; border-top: 1px solid var(--line) }
+h1,h2,.brand,li::marker,aside strong,.url { color: var(--blue) }
+.pill { display: inline-block; border: 1px solid var(--line); background: var(--wash); padding: .1rem .65rem; font-size: .9rem; border-radius: 2rem }
+section { margin-top: 1.25rem; padding: 1rem clamp(.8rem,3vw,1.35rem); border: 1px solid var(--line); border-radius: .6rem }
+#status[data-copied] { border-left: 4px solid var(--ok); padding-left: .6rem }
+footer { margin-top: 1.6rem; padding-top: 1.35rem; border-top: 1px solid var(--line) }
 ol { margin: 0; padding-left: 1.45rem }
 li { padding-left: .35rem; margin-top: 1rem }
 li::marker { font-weight: 700; font-variant-numeric: tabular-nums }
@@ -46,13 +50,13 @@ details { margin-top: .55rem }
   <span class="brand"><svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true">
     <path d="M1 12Q16-7 31 12Q16 31 1 12Z"/><circle cx="16" cy="12" r="6"/>
     <circle cx="16" cy="12" r="2.8" fill="currentColor"/><circle cx="19" cy="9" r="2" stroke="none" fill="var(--paper)"/>
-  </svg>HoriCraft</span>
+  </svg>HoriCraft / VPM</span>
   <label>表示 <select id="theme"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
 </header>
 <main>
   <h1>EyeLight Focus</h1>
-  <p><strong>オープンβ 0.4.0-rc.4</strong>　PC専用（Quest非対応）</p>
-  <p>瞳の反射や目線を調整して、撮影スタジオで試せます。全機能を公開中です。</p>
+  <p><strong class="pill">オープンβ 0.5.0-rc.3</strong>　PC専用（Quest非対応）</p>
+  <p>瞳に映る光や目線を調整して、Unity の Scene ビューでそのまま撮影できます。</p>
   <p class="small">Unity 2022.3 ／ VRChat SDK 3.10.6+ ／ NDMF 1.15.4+ ／ Modular Avatar 1.20.2+</p>
   <div class="actions">
     <a class="primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fhoricraft.github.io%2Fvpm%2Feyelight-focus-test%2Findex.json"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg>ALCOM / VCC に追加</a>
@@ -68,15 +72,18 @@ details { margin-top: .55rem }
   <section>
     <h2>導入の3ステップ</h2>
     <ol>
-      <li><strong>プロジェクトに追加する</strong>
-        <p>上のボタンで「HoriCraft (Beta)」をリポジトリに追加します。ALCOM / VCC でプレリリースを表示し、対象プロジェクトに「HoriCraft EyeLight Focus」を追加します。</p></li>
-      <li><strong>アバターに配置する</strong>
-        <p>Unity でシーンを保存し、アバターを選択します。Tools → HoriCraft → EyeLight Focus を開き、「このアバターに追加して次へ」を押します。</p>
-        <p>または、パッケージの Prefabs にある「EyeLight Focus」Prefab をアバター直下に置きます。</p></li>
-      <li><strong>撮影スタジオで確認してアップロードする</strong>
-        <p>「撮影スタジオを起動する（Play開始）」で瞳の見え方を確認します。Play を終了し、VRChat SDK からアバターをアップロードします。</p></li>
+      <li><strong>ALCOM でパッケージを導入する</strong>
+        <p>上のボタンで「HoriCraft (Beta)」を追加し、ALCOM でプレリリースの表示をオンにします。対象のプロジェクトで「HoriCraft EyeLight Focus 0.5.0-rc.3」を選んで導入してください。旧版をお使いの場合は、同じ画面で更新できます。</p></li>
+      <li><strong>アバターをドラッグ＆ドロップする</strong>
+        <p>Unity でシーンを保存し、上部メニューの「HoriCraft → EyeLight Focus」を開きます。Hierarchy からアバターをウィンドウにドラッグ＆ドロップして「導入する」を押します。</p></li>
+      <li><strong>Unity 上部の ▶（再生）を押す</strong>
+        <p>ご自身で再生を始めると、広い Scene ビューで撮影スタジオが自動起動します。標準の画角は中望遠の 26°。撮影ガイド枠は 3:4、1:1、16:9 から選べます。</p>
+        <p>もう一度 ▶ を押して Play を終了すると、Scene ビューの視点や倍率、表示設定がすべて元に戻ります。その後、VRChat SDK からアップロードします。</p></li>
     </ol>
-    <p><strong>100%非破壊</strong>で、元のアバター・表情・衣装のデータは書き換えません。</p>
+    <p>元のアバター・表情・衣装のデータは書き換えません。</p>
+    <h2 style="margin-top:1.25rem">VRChat で光を動かす</h2>
+    <p>EX メニューの「光の向き」を開くと、LLC 感覚で2軸パペットを使えます。「位置プリセット」では5つの位置をワンタップで選べます。光をその場に留めたいときは「空間固定」をオンにします。</p>
+    <p class="small">パラメーター使用量は目線ありで 44bit、目線なしで 29bit です。</p>
     <details>
       <summary>シーンを安全に保存・更新するには</summary>
       <p>作業前に Ctrl+S でシーンを保存します。他のツールのプレビューも終了してから保存してください。アバターが消えたように見えたら、上書き保存や全削除をせず、元のシーンを開き直してください。</p>
@@ -86,8 +93,8 @@ details { margin-top: .55rem }
 </main>
 <footer lang="en">
   <strong>HoriCraft EyeLight Focus · Public beta · PC only</strong>
-  <p>Add the repository in ALCOM or VCC, enable prereleases and install HoriCraft EyeLight Focus. Update older versions of VRCFury in ALCOM before opening Unity.</p>
-  <p>Choose Tools → HoriCraft → EyeLight Focus or place the prefab directly under your avatar. Preview in the photo studio, exit Play Mode and upload to VRChat.</p>
+  <p>Add the repository in ALCOM or VCC, enable prereleases and install or update to HoriCraft EyeLight Focus 0.5.0-rc.3. Update older versions of VRCFury in ALCOM before opening Unity.</p>
+  <p>Open HoriCraft → EyeLight Focus, drag your avatar into the window and click Install. Press ▶ in Unity to start the Scene view photo studio. Exit Play Mode before uploading to VRChat. In the Expressions menu, use the two-axis puppet, five position presets or world lock.</p>
 </footer>
 <script>
 const theme = document.getElementById('theme');
@@ -96,7 +103,9 @@ const url = document.getElementById('url');
 const statusText = document.getElementById('status');
 document.getElementById('copy').addEventListener('click', async () => {
   try {
+    statusText.removeAttribute("data-copied");
     await navigator.clipboard.writeText(url.textContent);
+    statusText.dataset.copied = 'true';
     statusText.textContent = 'リポジトリURLをコピーしました。';
   } catch {
     url.focus();
