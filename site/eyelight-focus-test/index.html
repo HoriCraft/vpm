@@ -55,7 +55,7 @@ details { margin-top: .55rem }
 </header>
 <main>
   <h1>EyeLight Focus</h1>
-  <p><strong class="pill">オープンβ 0.5.0-rc.3</strong>　PC専用（Quest非対応）</p>
+  <p><strong class="pill">オープンβ 0.5.0-rc.5</strong>　PC専用（Quest非対応）</p>
   <p>瞳に映る光や目線を調整して、Unity の Scene ビューでそのまま撮影できます。</p>
   <p class="small">Unity 2022.3 ／ VRChat SDK 3.10.6+ ／ NDMF 1.15.4+ ／ Modular Avatar 1.20.2+</p>
   <div class="actions">
@@ -73,28 +73,39 @@ details { margin-top: .55rem }
     <h2>導入の3ステップ</h2>
     <ol>
       <li><strong>ALCOM でパッケージを導入する</strong>
-        <p>上のボタンで「HoriCraft (Beta)」を追加し、ALCOM でプレリリースの表示をオンにします。対象のプロジェクトで「HoriCraft EyeLight Focus 0.5.0-rc.3」を選んで導入してください。旧版をお使いの場合は、同じ画面で更新できます。</p></li>
+        <p>上のボタンで「HoriCraft (Beta)」を追加し、ALCOM でプレリリースの表示をオンにします。対象のプロジェクトで「HoriCraft EyeLight Focus 0.5.0-rc.5」を選んで導入してください。旧版をお使いの場合は、同じ画面で更新できます。</p></li>
       <li><strong>アバターをドラッグ＆ドロップする</strong>
         <p>Unity でシーンを保存し、上部メニューの「HoriCraft → EyeLight Focus」を開きます。Hierarchy からアバターをウィンドウにドラッグ＆ドロップして「導入する」を押します。</p></li>
       <li><strong>Unity 上部の ▶（再生）を押す</strong>
-        <p>ご自身で再生を始めると、広い Scene ビューで撮影スタジオが自動起動します。標準の画角は中望遠の 26°。撮影ガイド枠は 3:4、1:1、16:9 から選べます。</p>
+        <p>撮影する場合は、再生中に「HoriCraft → EyeLight 撮影スタジオ」を開き、「ON」を押すと Scene ビューに撮影枠が表示されます。「OFF」で通常の表示に戻せます。</p>
         <p>もう一度 ▶ を押して Play を終了すると、Scene ビューの視点や倍率、表示設定がすべて元に戻ります。その後、VRChat SDK からアップロードします。</p></li>
     </ol>
     <p>元のアバター・表情・衣装のデータは書き換えません。</p>
     <h2 style="margin-top:1.25rem">VRChat で光を動かす</h2>
-    <p>EX メニューの「光の向き」を開くと、LLC 感覚で2軸パペットを使えます。「位置プリセット」では5つの位置をワンタップで選べます。光をその場に留めたいときは「空間固定」をオンにします。</p>
+    <p>初期設定は消灯、形は四角です。EX メニューの「EyeLight Focus」で「光 ON/OFF」をオンにしてください。以前の設定が保存されている場合は「光の形」で「四角」を選べます。</p>
+    <p>「光の向き」を開くと、LLC 感覚で2軸パペットを使えます。「位置プリセット」では5つの位置をワンタップで選べます。光をその場に留めたいときは「空間固定」をオンにします。</p>
     <p class="small">パラメーター使用量は目線ありで 44bit、目線なしで 29bit です。</p>
+    <details>
+      <summary>EX メニューの並び順（目線あり）</summary>
+      <p>光 ON/OFF → 光の形 → 光の向き → 空間固定 → 位置プリセット → 明るさ・色 → 目線操作 → 正面リセット</p>
+    </details>
     <details>
       <summary>シーンを安全に保存・更新するには</summary>
       <p>作業前に Ctrl+S でシーンを保存します。他のツールのプレビューも終了してから保存してください。アバターが消えたように見えたら、上書き保存や全削除をせず、元のシーンを開き直してください。</p>
       <p>更新には ALCOM / VCC を使い、Assets 内のフォルダは手動で削除しないでください。</p>
     </details>
   </section>
+  <section>
+    <h2>0.5.0-rc.5 の変更点</h2>
+    <p>VRChat の一人称視点で頭が縮小されるとき（Head Hiding）に、ライトと受信機まで縮んで光が見えなくなる問題に対応しました。更新後はアバターを再ビルドして、鏡で点灯をお試しください。</p>
+    <p>導入と撮影のメニューを分け、撮影スタジオを必要なときだけ使えるようにしました。</p>
+    <p class="small">rc.4 で初回再生時の本品の処理時間を 79.4% 短縮しました（rc.3 の 2.514 秒から 0.517 秒へ、開発環境の一例）。Unity 全体の起動時間や再生までの待ち時間は環境によって異なります。</p>
+  </section>
 </main>
 <footer lang="en">
   <strong>HoriCraft EyeLight Focus · Public beta · PC only</strong>
-  <p>Add the repository in ALCOM or VCC, enable prereleases and install or update to HoriCraft EyeLight Focus 0.5.0-rc.3. Update older versions of VRCFury in ALCOM before opening Unity.</p>
-  <p>Open HoriCraft → EyeLight Focus, drag your avatar into the window and click Install. Press ▶ in Unity to start the Scene view photo studio. Exit Play Mode before uploading to VRChat. In the Expressions menu, use the two-axis puppet, five position presets or world lock.</p>
+  <p>Add the repository in ALCOM or VCC, enable prereleases and install or update to HoriCraft EyeLight Focus 0.5.0-rc.5. Update older versions of VRCFury in ALCOM before opening Unity.</p>
+  <p>Open HoriCraft → EyeLight Focus, drag your avatar into the window and click Install. Press ▶ in Unity, open HoriCraft → EyeLight 撮影スタジオ and select ON to frame a shot or OFF to leave the studio. Exit Play Mode before uploading to VRChat. The light starts off with a square shape. Turn on 光 ON/OFF in the Expressions menu, then use the two-axis puppet, five position presets or world lock.</p>
 </footer>
 <script>
 const theme = document.getElementById('theme');
