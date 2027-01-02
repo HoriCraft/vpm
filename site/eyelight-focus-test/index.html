@@ -3,129 +3,513 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HoriCraft EyeLight Focus（オープンβ）｜VPM 導入ページ</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="HoriCraft EyeLight Focus 先行テスト版の導入ページ。VRChatのアバターの瞳に自然なキャッチライトを入れ、UnityのSceneビューで撮影できるツールの特徴と使い方をまとめています。">
+<title>EyeLight Focus 先行テスト版 | HoriCraft</title>
 <style>
-* { box-sizing: border-box }
-:root { color-scheme: light; --paper: #ffffff; --ink: #1f2328; --sub: #57606a; --line: #d0d7de; --wash: #f6f8fa; --blue: #0969da; --on-blue: #fff; --ok: #1f883d }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode="light"]) { color-scheme: dark; --paper: #0d1117; --ink: #e6edf3; --sub: #b1bac4; --line: #30363d; --wash: #161b22; --blue: #58a6ff; --on-blue: #0d1117; --ok: #238636 }
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --blue: #0969da;
+  --blue-soft: #ddf4ff;
+  --on-blue: #ffffff;
+  --green: #1f883d;
+  --green-soft: #dafbe1;
+  --warn-bg: #fff8c5;
+  --warn-border: #d4a72c;
 }
-:root[data-mode="dark"] { color-scheme: dark; --paper: #0d1117; --ink: #e6edf3; --sub: #b1bac4; --line: #30363d; --wash: #161b22; --blue: #58a6ff; --on-blue: #0d1117; --ok: #238636 }
-body { margin: 0 auto; max-width: 49rem; padding: 0 clamp(1rem,5vw,2.5rem) 3rem; background: var(--paper); color: var(--ink);
-  font: 1rem/1.75 system-ui,"Yu Gothic UI",sans-serif; overflow-wrap: anywhere; line-break: strict }
-header,.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem }
-header { justify-content: space-between; background: var(--wash); padding: .8rem clamp(1rem,5vw,2.5rem); margin-inline: clamp(-2.5rem,-5vw,-1rem); border-bottom: 1px solid var(--line) }
-.brand,.primary { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700 }
-svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
-button,select,.primary { min-height: 44px; padding: .6rem 1rem; border-radius: .5rem; border: 1px solid var(--sub);
-  font: inherit; font-weight: 600; line-height: 1.5; color: inherit; background: transparent; cursor: pointer }
-select { padding: .4rem; font-size: .9rem; background: var(--paper) }
-.primary { justify-content: center; background: var(--blue); color: var(--on-blue); border-color: var(--blue); text-decoration: none }
-.primary:hover { text-decoration: underline }
-button:hover,select:hover { background: var(--wash) }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
-h1 { margin: 1.8rem 0 .35rem; font-size: clamp(1.8rem,6vw,2.7rem); letter-spacing: -.035em; line-height: 1.2 }
-h2 { margin: 0 0 .6rem; font-size: 1.2rem; line-height: 1.5 }
-p { margin: .35rem 0 }
-.small,footer,summary,label { font-size: .9rem; color: var(--sub) }
-.actions { margin: 1.4rem 0 .65rem }
-.url { display: block; font: .9rem/1.6 ui-monospace,monospace; user-select: all; color: var(--sub) }
-#status:not(:empty) { margin-top: .5rem; font-weight: 600 }
-h1,h2,.brand,li::marker,aside strong,.url { color: var(--blue) }
-.pill { display: inline-block; border: 1px solid var(--line); background: var(--wash); padding: .1rem .65rem; font-size: .9rem; border-radius: 2rem }
-section { margin-top: 1.25rem; padding: 1rem clamp(.8rem,3vw,1.35rem); border: 1px solid var(--line); border-radius: .6rem }
-#status[data-copied] { border-left: 4px solid var(--ok); padding-left: .6rem }
-footer { margin-top: 1.6rem; padding-top: 1.35rem; border-top: 1px solid var(--line) }
-ol { margin: 0; padding-left: 1.45rem }
-li { padding-left: .35rem; margin-top: 1rem }
-li::marker { font-weight: 700; font-variant-numeric: tabular-nums }
-aside { margin-top: 1.4rem; padding: 1rem 1.15rem; background: var(--wash); border-radius: .6rem }
-summary { cursor: pointer; padding: .75rem 0; font-weight: 600 }
-details { margin-top: .55rem }
-@media (max-width: 32rem) { .actions > * { width: 100% } .primary { padding-inline: .45rem } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --blue: #58a6ff;
+    --blue-soft: #13233a;
+    --on-blue: #0d1117;
+    --green: #238636;
+    --green-soft: #12261e;
+    --warn-bg: #2b2111;
+    --warn-border: #9e6a03;
+  }
+}
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --blue: #58a6ff;
+  --blue-soft: #13233a;
+  --on-blue: #0d1117;
+  --green: #238636;
+  --green-soft: #12261e;
+  --warn-bg: #2b2111;
+  --warn-border: #9e6a03;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15.5px/1.75 system-ui, -apple-system, "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 15px;
+}
+.brand svg, .btn-primary svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  min-height: 36px;
+  cursor: pointer;
+}
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+.hero {
+  margin-bottom: 22px;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+.pill-blue {
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-color: transparent;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.lead {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+}
+.box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  margin-top: 20px;
+  overflow: hidden;
+}
+.box-header {
+  padding: 11px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--blue);
+}
+.box-body {
+  padding: 16px;
+}
+.box-body > :first-child { margin-top: 0; }
+.box-body > :last-child { margin-bottom: 0; }
+p { margin: 8px 0; }
+.muted { color: var(--muted); font-size: 14px; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+.btn-primary, .btn-sub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--blue);
+  color: var(--on-blue);
+  border: 1px solid var(--blue);
+}
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-sub {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-sub:hover { border-color: var(--blue); color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.url-box {
+  display: block;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 13.5px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--blue);
+  user-select: all;
+}
+#status:not(:empty) {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#status[data-copied] {
+  background: var(--green-soft);
+  border-left: 4px solid var(--green);
+  color: var(--text);
+}
+.note-warn {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+.note-warn strong { display: block; margin-bottom: 2px; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.feature-card {
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.feature-card h3 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  color: var(--blue);
+}
+.feature-card ul, .simple-list {
+  margin: 0;
+  padding-left: 1.25em;
+}
+.feature-card li, .simple-list li {
+  margin: 5px 0;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.step:last-child { padding-bottom: 0; border-bottom: none; }
+.step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.step h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  color: var(--text);
+}
+.step p { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+details {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--blue);
+}
+details > div { margin-top: 8px; font-size: 14px; }
+footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+@media (max-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .actions > * { width: 100%; }
+}
 </style>
 </head>
 <body>
 <header>
-  <span class="brand"><svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true">
-    <path d="M1 12Q16-7 31 12Q16 31 1 12Z"/><circle cx="16" cy="12" r="6"/>
-    <circle cx="16" cy="12" r="2.8" fill="currentColor"/><circle cx="19" cy="9" r="2" stroke="none" fill="var(--paper)"/>
-  </svg>HoriCraft / VPM</span>
-  <label>表示 <select id="theme"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
-</header>
-<main>
-  <h1>EyeLight Focus</h1>
-  <p><strong class="pill">オープンβ 0.5.0-rc.5</strong>　PC専用（Quest非対応）</p>
-  <p>瞳に映る光や目線を調整して、Unity の Scene ビューでそのまま撮影できます。</p>
-  <p class="small">Unity 2022.3 ／ VRChat SDK 3.10.6+ ／ NDMF 1.15.4+ ／ Modular Avatar 1.20.2+</p>
-  <div class="actions">
-    <a class="primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fhoricraft.github.io%2Fvpm%2Feyelight-focus-test%2Findex.json"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg>ALCOM / VCC に追加</a>
-    <button id="copy" type="button">URLをコピー</button>
+  <div class="header-inner">
+    <span class="brand">
+      <svg width="28" height="22" viewBox="0 0 32 24" aria-hidden="true">
+        <path d="M1 12Q16-7 31 12Q16 31 1 12Z"/>
+        <circle cx="16" cy="12" r="6"/>
+        <circle cx="16" cy="12" r="2.8" fill="currentColor"/>
+        <circle cx="19" cy="9" r="2" stroke="none" fill="var(--bg)"/>
+      </svg>
+      HoriCraft / VPM
+    </span>
+    <label class="theme-wrap">表示
+      <select id="theme" aria-label="表示テーマ">
+        <option value="auto">自動</option>
+        <option value="light">ライト</option>
+        <option value="dark">ダーク</option>
+      </select>
+    </label>
   </div>
-  <code class="url" id="url" tabindex="0">https://horicraft.github.io/vpm/eyelight-focus-test/index.json</code>
-  <div id="status" role="status"></div>
-  <p class="small">アプリが開かない場合は、上のURLをリポジトリ追加画面に貼り付けてください。</p>
-  <aside>
-    <strong>古い VRCFury が入っている方へ</strong>
-    <p>Unity でプロジェクトを開く前に、ALCOM で VRCFury を最新版に更新してください。<code>CS0618 TypeCost</code> エラーが出た場合も、更新してから開き直してください。</p>
-  </aside>
-  <section>
-    <h2>導入の3ステップ</h2>
-    <ol>
-      <li><strong>ALCOM でパッケージを導入する</strong>
-        <p>上のボタンで「HoriCraft (Beta)」を追加し、ALCOM でプレリリースの表示をオンにします。対象のプロジェクトで「HoriCraft EyeLight Focus 0.5.0-rc.5」を選んで導入してください。旧版をお使いの場合は、同じ画面で更新できます。</p></li>
-      <li><strong>アバターをドラッグ＆ドロップする</strong>
-        <p>Unity でシーンを保存し、上部メニューの「HoriCraft → EyeLight Focus」を開きます。Hierarchy からアバターをウィンドウにドラッグ＆ドロップして「導入する」を押します。</p></li>
-      <li><strong>Unity 上部の ▶（再生）を押す</strong>
-        <p>撮影する場合は、再生中に「HoriCraft → EyeLight 撮影スタジオ」を開き、「ON」を押すと Scene ビューに撮影枠が表示されます。「OFF」で通常の表示に戻せます。</p>
-        <p>もう一度 ▶ を押して Play を終了すると、Scene ビューの視点や倍率、表示設定がすべて元に戻ります。その後、VRChat SDK からアップロードします。</p></li>
-    </ol>
-    <p>元のアバター・表情・衣装のデータは書き換えません。</p>
-    <h2 style="margin-top:1.25rem">VRChat で光を動かす</h2>
-    <p>初期設定は消灯、形は四角です。EX メニューの「EyeLight Focus」で「光 ON/OFF」をオンにしてください。以前の設定が保存されている場合は「光の形」で「四角」を選べます。</p>
-    <p>「光の向き」を開くと、LLC 感覚で2軸パペットを使えます。「位置プリセット」では5つの位置をワンタップで選べます。光をその場に留めたいときは「空間固定」をオンにします。</p>
-    <p class="small">パラメーター使用量は目線ありで 44bit、目線なしで 29bit です。</p>
-    <details>
-      <summary>EX メニューの並び順（目線あり）</summary>
-      <p>光 ON/OFF → 光の形 → 光の向き → 空間固定 → 位置プリセット → 明るさ・色 → 目線操作 → 正面リセット</p>
-    </details>
-    <details>
-      <summary>シーンを安全に保存・更新するには</summary>
-      <p>作業前に Ctrl+S でシーンを保存します。他のツールのプレビューも終了してから保存してください。アバターが消えたように見えたら、上書き保存や全削除をせず、元のシーンを開き直してください。</p>
-      <p>更新には ALCOM / VCC を使い、Assets 内のフォルダは手動で削除しないでください。</p>
-    </details>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="pills">
+      <span class="pill pill-blue">先行テスト版 0.5.0-rc.5</span>
+      <span class="pill">PC専用（Quest非対応）</span>
+      <span class="pill">非破壊・NDMF対応</span>
+    </div>
+    <h1>EyeLight Focus</h1>
+    <p class="lead">VRChat のアバターの瞳にプロ撮影のような光（キャッチライト）を入れられるツールです。Unity の Scene ビューをそのまま撮影スタジオとして使う機能も付いています。</p>
+  </div>
+
+  <section class="box" aria-labelledby="sec-features">
+    <div class="box-header" id="sec-features">何ができるツール？</div>
+    <div class="box-body">
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3>1. VRChat 内で瞳の光を自由に調整</h3>
+          <ul>
+            <li>四角・リング・ハートなど <strong>8種類の光</strong> を、EX メニューからいつでも ON / OFF・切り替えできます。</li>
+            <li>2軸パペットで光の向きを直感的に動かせるほか、5つの位置プリセット、空間固定、右手に持つ操作に対応しています。</li>
+            <li>リアルタイムライトを使わず非破壊で動くため、元のアバター・表情・lilToon・Light Limit Changer（LLC）と併用できます。</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>2. Unity の Scene ビューでそのまま撮影</h3>
+          <ul>
+            <li>Play モード中に撮影スタジオを ON にすると、Scene ビューに撮影枠（3:4・1:1・16:9）と背景・補助光が出ます。</li>
+            <li>いつもの Scene ビュー操作でアングルやズームを決め、瞳の光を確認しながらワンクリックで撮影できます。</li>
+            <li>スタジオを OFF にするか Play を終了すると、Scene ビューの表示設定はすべて元に戻ります。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>0.5.0-rc.5 の変更点</h2>
-    <p>VRChat の一人称視点で頭が縮小されるとき（Head Hiding）に、ライトと受信機まで縮んで光が見えなくなる問題に対応しました。更新後はアバターを再ビルドして、鏡で点灯をお試しください。</p>
-    <p>導入と撮影のメニューを分け、撮影スタジオを必要なときだけ使えるようにしました。</p>
-    <p class="small">rc.4 で初回再生時の本品の処理時間を 79.4% 短縮しました（rc.3 の 2.514 秒から 0.517 秒へ、開発環境の一例）。Unity 全体の起動時間や再生までの待ち時間は環境によって異なります。</p>
+
+  <section class="box" aria-labelledby="sec-install">
+    <div class="box-header" id="sec-install">テスト用プロジェクトへ追加（ALCOM / VCC）</div>
+    <div class="box-body">
+      <p>普段のプロジェクトを複製するか、テスト用のアバタープロジェクトを用意してお試しください。</p>
+      <div class="actions">
+        <a class="btn-primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fhoricraft.github.io%2Fvpm%2Feyelight-focus-test%2Findex.json">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg>
+          ALCOM / VCC に追加
+        </a>
+        <button class="btn-sub" id="copy" type="button">URLをコピー</button>
+      </div>
+      <code class="url-box" id="url" tabindex="0">https://horicraft.github.io/vpm/eyelight-focus-test/index.json</code>
+      <div id="status" role="status"></div>
+      <p class="muted">アプリが開かない場合は、上の URL を ALCOM / VCC のリポジトリ追加画面に貼り付けてください。</p>
+      <div class="note-warn">
+        <strong>古い VRCFury が入っているプロジェクトの方へ</strong>
+        Unity を開く前に、ALCOM で VRCFury を最新版へ更新してください（<code>CS0618 TypeCost</code> エラーが出る場合も、更新してから開き直すと解消します）。
+      </div>
+    </div>
   </section>
+
+  <section class="box" aria-labelledby="sec-howto">
+    <div class="box-header" id="sec-howto">かんたんな使い方</div>
+    <div class="box-body">
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>ALCOM / VCC でパッケージを導入する</h3>
+            <p>上のボタンでリポジトリ「HoriCraft (Beta)」を追加し、プレリリースの表示をオンにします。対象プロジェクトのパッケージ一覧から <strong>HoriCraft EyeLight Focus（0.5.0-rc.5）</strong> を追加してください（更新も同じ画面で行えます）。</p>
+            <p class="muted">依存パッケージが見つからない場合は <a href="https://vpm.nadena.dev/">NDMF / Modular Avatar のリポジトリ</a> も追加してください。設定手順は <a href="https://vcc.docs.vrchat.com/vpm/packages/#prerelease-packages">プレリリース表示の説明</a> を参考にしてください。</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Unity でアバターに導入する</h3>
+            <p>シーンを保存してから、上部メニューの <strong>HoriCraft → EyeLight Focus</strong> を開きます。Hierarchy からアバターをウィンドウへドラッグ＆ドロップし、<strong>導入する</strong> を押せば準備完了です。</p>
+            <p class="muted">元のアバター・表情・衣装のデータは書き換えません。</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>VRChat で光を動かしてみる</h3>
+            <p>そのままアップロード（または Build &amp; Test）して鏡の前に立ちます。初期状態は <strong>光 OFF・四角形</strong> です。</p>
+            <p>EX メニューの <strong>EyeLight Focus → 光 ON/OFF</strong> をオンにして、「光の形」「光の向き」「空間固定」「位置プリセット」などを動かしてみてください。</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Unity で写真を撮りたいとき（任意）</h3>
+            <p>Unity 上部の <strong>▶（再生）</strong> を押して Play モードに入り、上部メニューの <strong>HoriCraft → EyeLight 撮影スタジオ</strong> を開いて <strong>ON</strong> を押します。</p>
+            <p>Scene ビューに撮影枠と背景が出るので、構図や光を調整して撮影してください。終わったら <strong>OFF</strong> を押すか、もう一度 <strong>▶</strong> を押して Play を終了します。</p>
+          </div>
+        </li>
+      </ol>
+
+      <details>
+        <summary>EX メニューの並び順・パラメーター使用量</summary>
+        <div>
+          <p>光 ON/OFF → 光の形 → 光の向き → 空間固定 → 位置プリセット → 明るさ・色 → 目線操作 → 正面リセット</p>
+          <p class="muted">パラメーター使用量：目線あり 44bit ／ 目線なし 29bit（256bit に収まらない場合は自動で軽量化されます）</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>安全に保存・更新するための注意点</summary>
+        <div>
+          <p>作業前に <code>Ctrl+S</code> でシーンを保存し、他のツールのプレビューは終了してから保存してください。バージョン更新は ALCOM / VCC から行い、Assets 内のフォルダは手動で削除しないでください。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="sec-feedback">
+    <div class="box-header" id="sec-feedback">テスターさんへのお願い・ご感想の送り方</div>
+    <div class="box-body">
+      <p>正解を探すテストではありません。普段のアバターで軽く触ってみて、気になったところをそのまま教えてもらえると助かります。</p>
+      <ul class="simple-list">
+        <li>導入〜撮影までの手順で迷ったところ</li>
+        <li>VRChat の鏡で「光 ON/OFF」や「光の形」「光の向き」を動かしたときの見え方</li>
+        <li>「ここがこうだったら嬉しい」という感想や不具合</li>
+      </ul>
+      <p style="margin-top:12px">ご連絡の際は、版番号（<code>0.5.0-rc.5</code>）と使ったアバター名を添えて、このページを共有した相手 または X（<a href="https://x.com/SansanHori">@SansanHori</a>）の DM までお知らせください。</p>
+      <p class="muted">必要な環境：Unity 2022.3 ／ VRChat SDK Avatars 3.10.6+ ／ NDMF 1.15.4+ ／ Modular Avatar 1.20.2+ ／ PC専用（Quest非対応）。先行テスト版のため、正式版までに画面や仕様が変わる場合があります。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div lang="en">
+      <strong>HoriCraft EyeLight Focus (Public Test 0.5.0-rc.5 · PC Only)</strong>
+      <p>Non-destructive eye catchlight gimmick for VRChat avatars plus a Play Mode Scene View photo studio. Add the VPM repository in ALCOM or VCC, enable prereleases, and install <code>HoriCraft EyeLight Focus</code> (update older VRCFury packages before opening Unity).</p>
+      <p>Open <strong>HoriCraft → EyeLight Focus</strong>, drop your avatar, and click Install. In VRChat, turn on <strong>光 ON/OFF</strong> in the EyeLight Focus Expressions menu (starts Off / Square). For Unity screenshots, enter Play Mode, open <strong>HoriCraft → EyeLight 撮影スタジオ</strong>, and switch it ON.</p>
+    </div>
+    <p style="margin-top:12px">© HoriCraft</p>
+  </footer>
 </main>
-<footer lang="en">
-  <strong>HoriCraft EyeLight Focus · Public beta · PC only</strong>
-  <p>Add the repository in ALCOM or VCC, enable prereleases and install or update to HoriCraft EyeLight Focus 0.5.0-rc.5. Update older versions of VRCFury in ALCOM before opening Unity.</p>
-  <p>Open HoriCraft → EyeLight Focus, drag your avatar into the window and click Install. Press ▶ in Unity, open HoriCraft → EyeLight 撮影スタジオ and select ON to frame a shot or OFF to leave the studio. Exit Play Mode before uploading to VRChat. The light starts off with a square shape. Turn on 光 ON/OFF in the Expressions menu, then use the two-axis puppet, five position presets or world lock.</p>
-</footer>
+
 <script>
 const theme = document.getElementById('theme');
-theme.addEventListener('change', () => { document.documentElement.dataset.mode = theme.value; });
-const url = document.getElementById('url');
-const statusText = document.getElementById('status');
+theme.addEventListener('change', () => {
+  document.documentElement.dataset.mode = theme.value;
+});
+const urlEl = document.getElementById('url');
+const statusEl = document.getElementById('status');
 document.getElementById('copy').addEventListener('click', async () => {
   try {
-    statusText.removeAttribute("data-copied");
-    await navigator.clipboard.writeText(url.textContent);
-    statusText.dataset.copied = 'true';
-    statusText.textContent = 'リポジトリURLをコピーしました。';
+    statusEl.removeAttribute('data-copied');
+    await navigator.clipboard.writeText(urlEl.textContent.trim());
+    statusEl.dataset.copied = 'true';
+    statusEl.textContent = 'リポジトリURLをコピーしました。';
   } catch {
-    url.focus();
+    urlEl.focus();
     const range = document.createRange();
-    range.selectNodeContents(url);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    statusText.textContent = '自動コピーが許可されていません。選択したURLを手動でコピーしてください。';
+    range.selectNodeContents(urlEl);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    statusEl.textContent = '自動コピーできませんでした。選択されたURLをそのままコピーしてください。';
   }
 });
 </script>
