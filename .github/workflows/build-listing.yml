@@ -225,6 +225,11 @@ jobs:
           mkdir -p _site/booth-library-unity
           cp -R site/booth-library-unity/. _site/booth-library-unity/
 
+      - name: EyeLight Focus のオープンβを追加する
+        run: |
+          mkdir -p _site/eyelight-focus-test
+          cp site/eyelight-focus-test/index.json site/eyelight-focus-test/index.html _site/eyelight-focus-test/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

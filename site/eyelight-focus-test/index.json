@@ -1,0 +1,27 @@
+{
+  "name": "HoriCraft (Beta)",
+  "id": "com.horicraft.eyelight-focus.vpm.test",
+  "author": "HoriCraft",
+  "url": "https://horicraft.github.io/vpm/eyelight-focus-test/index.json",
+  "packages": {
+    "com.horicraft.eyelight-focus": {
+      "versions": {
+        "0.4.0-rc.4": {
+          "name": "com.horicraft.eyelight-focus",
+          "displayName": "HoriCraft EyeLight Focus",
+          "version": "0.4.0-rc.4",
+          "unity": "2022.3",
+          "description": "PC avatar eye reflections and constrained gaze. Play Mode photo studio. Local beta.",
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.10.6",
+            "nadena.dev.ndmf": ">=1.15.4",
+            "nadena.dev.modular-avatar": ">=1.20.2"
+          },
+          "url": "https://github.com/HoriCraft/vpm/releases/download/eyelight-focus-v0.4.0-rc.4/com.horicraft.eyelight-focus-0.4.0-rc.4.zip",
+          "zipSHA256": "5ac95a5dbf6755cacf37fb5172d24ec9130dc28bacd28ba4eeb0181a1395dc4e",
+          "repo": "https://horicraft.github.io/vpm/eyelight-focus-test/index.json"
+        }
+      }
+    }
+  }
+}
